@@ -11,6 +11,7 @@
 - **Environment:** Client and server (required on both)
 - **License:** MIT (code); assets All Rights Reserved
 - **Icon:** `exports/GuGan-icon-512.png` (512×512)
+- **Source:** https://github.com/Crexi993/GuGan
 
 ## Categories
 

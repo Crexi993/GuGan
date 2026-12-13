@@ -1,5 +1,7 @@
 # GuGan 0.0.2-PROTOTYPE
 
+[GitHub](https://github.com/Crexi993/GuGan)
+
 Прототип мода-оружия для **Minecraft 1.21.1 / NeoForge**. Добавляет пистолет M1911,
 патроны .45 ACP, железную шестерёнку, три крафта, вкладку GuGan, HUD боезапаса и
 летящую пулю-снаряд.
