@@ -1,0 +1,35 @@
+package com.gugan.registry;
+
+import com.gugan.GuGan;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+/** The GuGan creative tab. */
+public final class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GuGan.MODID);
+
+    public static final Supplier<CreativeModeTab> GUGAN_TAB = TABS.register("gugan",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.gugan"))
+                    .icon(() -> new ItemStack(ModItems.M1911.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.M1911.get());
+                        output.accept(ModItems.ACP_45.get());
+                        output.accept(ModItems.IRON_GEAR.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TABS.register(modEventBus);
+    }
+}

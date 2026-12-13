@@ -1,0 +1,19 @@
+{
+  "itemGroup.gugan": "GuGan",
+  "item.gugan.m1911": "Пистолет M1911",
+  "item.gugan.acp_45": "Патроны .45 ACP",
+  "item.gugan.iron_gear": "Железная шестерёнка",
+  "tooltip.gugan.m1911.desc": "Самозарядный пистолет под патрон .45 ACP",
+  "tooltip.gugan.gun.loaded": "Заряжено: %s / %s",
+  "tooltip.gugan.gun.ammo": "Патроны: %s",
+  "tooltip.gugan.gun.damage": "Урон: %s",
+  "message.gugan.no_ammo": "В инвентаре нет патронов .45 ACP",
+  "message.gugan.gun_empty": "Пистолет пуст — нажми R для перезарядки",
+  "message.gugan.magazine_full": "Пистолет уже заряжен",
+  "message.gugan.reloaded": "Заряжено: %s",
+  "hud.gugan.ammo": "%s / %s",
+  "hud.gugan.total": "+%s",
+  "hud.gugan.reloading": "Перезарядка...",
+  "key.categories.gugan": "GuGan",
+  "key.gugan.reload": "Перезарядка"
+}

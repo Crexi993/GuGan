@@ -1,0 +1,19 @@
+GuGan Assets License
+Copyright (c) 2026 GuGan Team. All rights reserved.
+
+This license covers textures, models, icons, sounds and other artistic assets
+shipped with GuGan, including but not limited to:
+
+- textures/item/*.png
+- textures/entity/*.png
+- models/item/*.json
+- models/entity/*.json
+- logo.png and exports/GuGan-icon-*.png
+- model_v3.json, GunTXT_v3.png, ACP45TXT.png, PatronTXT_v2.png
+
+You may not copy, redistribute, modify, or use these assets in other projects
+without prior written permission from the GuGan Team.
+
+The mod code is licensed separately under the MIT License (see LICENSE).
+Addons may use the public API and their own assets without permission;
+this asset license does not restrict code that merely depends on GuGan.

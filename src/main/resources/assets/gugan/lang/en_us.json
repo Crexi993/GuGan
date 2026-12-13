@@ -1,0 +1,19 @@
+{
+  "itemGroup.gugan": "GuGan",
+  "item.gugan.m1911": "M1911",
+  "item.gugan.acp_45": ".45 ACP Cartridges",
+  "item.gugan.iron_gear": "Iron Gear",
+  "tooltip.gugan.m1911.desc": "Semi-automatic pistol chambered in .45 ACP",
+  "tooltip.gugan.gun.loaded": "Loaded: %s / %s",
+  "tooltip.gugan.gun.ammo": "Ammo: %s",
+  "tooltip.gugan.gun.damage": "Damage: %s",
+  "message.gugan.no_ammo": "No .45 ACP cartridges in your inventory",
+  "message.gugan.gun_empty": "Gun is empty - press R to reload",
+  "message.gugan.magazine_full": "Gun is already loaded",
+  "message.gugan.reloaded": "Loaded %s rounds",
+  "hud.gugan.ammo": "%s / %s",
+  "hud.gugan.total": "+%s",
+  "hud.gugan.reloading": "Reloading...",
+  "key.categories.gugan": "GuGan",
+  "key.gugan.reload": "Reload"
+}

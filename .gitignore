@@ -1,0 +1,31 @@
+# Gradle / build output
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local run data (worlds, logs, configs)
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tooling and caches (portable Blender is ~1 GB)
+.tools/
+.ref/
+.acl-recovery/
+
+# Generated local files
+gugan_icon_raw.png
+*.log
+*.tmp
+*.bak
