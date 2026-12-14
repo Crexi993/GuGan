@@ -57,7 +57,7 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
                 graphics.fill(x - 1, y - 1, x + CARD_W + 1, y + CARD_H + 1, 0xFFFFD166);
             }
             ItemStack icon = recipe.result().get();
-            graphics.renderItem(icon, x + 6, y + 9);
+            graphics.renderItem(icon, x + 11, y + 9);
             // One clean line per card; the old two-line label overlapped the icon plate.
             graphics.drawString(font, Component.translatable(recipe.titleKey()),
                     x + 34, y + 13, 0xFF20242B, false);
