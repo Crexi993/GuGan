@@ -18,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -90,8 +91,21 @@ public final class ClientEvents {
         if (minecraft.player == null || !minecraft.player.isUsingItem()) {
             return;
         }
-        // Keep the same Y as hip fire; centre the gun horizontally while aiming.
-        event.getPoseStack().translate(-0.5F, 0.0F, 0.0F);
+        // Raise the gun so its top sits at the crosshair line; keep it centred.
+        event.getPoseStack().translate(-0.5F, 0.45F, 0.0F);
+    }
+
+    @SubscribeEvent
+    public static void onRenderGuiPre(RenderGuiEvent.Pre event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.screen != null) {
+            return;
+        }
+        if (minecraft.player.isUsingItem()
+                && minecraft.player.getMainHandItem().getItem() instanceof GunItem) {
+            // Clean ADS: hide hotbar, crosshair and other HUD elements.
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent

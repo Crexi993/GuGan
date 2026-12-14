@@ -5,7 +5,8 @@
     "4": "gugan:block/gun_workbench_left_front",
     "6": "gugan:item/workbench_tool_red",
     "7": "gugan:item/workbench_tool_steel",
-    "8": "gugan:block/workbench_leg"
+    "8": "gugan:block/workbench_leg",
+    "particle": "gugan:block/gun_workbench_left_side"
   },
   "elements": [
     {

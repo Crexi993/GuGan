@@ -3,7 +3,8 @@
     "1": "gugan:block/gun_workbench_right_top",
     "3": "gugan:block/gun_workbench_right_side",
     "5": "gugan:block/gun_workbench_right_front",
-    "8": "gugan:block/workbench_leg"
+    "8": "gugan:block/workbench_leg",
+    "particle": "gugan:block/gun_workbench_right_side"
   },
   "elements": [
     {
