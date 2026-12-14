@@ -92,7 +92,7 @@ public final class ClientEvents {
             return;
         }
         // Raise the gun so its top sits at the crosshair line; keep it centred.
-        event.getPoseStack().translate(-0.5F, 0.15F, 0.0F);
+        event.getPoseStack().translate(-0.5F, 0.24F, 0.0F);
     }
 
     @SubscribeEvent
