@@ -60,9 +60,26 @@ public class GunBenchBlock extends HorizontalDirectionalBlock {
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide) {
-            Direction facing = state.getValue(FACING);
-            BlockPos extensionPos = pos.relative(facing.getClockWise());
+        ensureExtension(level, pos, state);
+    }
+
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        ensureExtension(level, pos, state);
+    }
+
+    private static void ensureExtension(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide) {
+            return;
+        }
+        Direction facing = state.getValue(FACING);
+        BlockPos extensionPos = pos.relative(facing.getClockWise());
+        BlockState current = level.getBlockState(extensionPos);
+        if (current.is(ModBlocks.GUN_BENCH_EXTENSION.get())) {
+            return;
+        }
+        if (current.canBeReplaced()) {
             level.setBlock(extensionPos,
                     ModBlocks.GUN_BENCH_EXTENSION.get().defaultBlockState().setValue(FACING, facing), 3);
         }
@@ -71,6 +88,7 @@ public class GunBenchBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hitResult) {
+        ensureExtension(level, pos, state);
         open(level, player);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -79,6 +97,7 @@ public class GunBenchBlock extends HorizontalDirectionalBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
                                               BlockPos pos, Player player, InteractionHand hand,
                                               BlockHitResult hitResult) {
+        ensureExtension(level, pos, state);
         open(level, player);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

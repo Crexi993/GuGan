@@ -38,8 +38,8 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
-        if (!event.isAttack()) {
+    public static void onMouseButton(InputEvent.MouseButton.Pre event) {
+        if (event.getButton() != 0 || event.getAction() != 1) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -50,7 +50,7 @@ public final class ClientEvents {
             return;
         }
 
-        // Do not break blocks or punch mobs while holding the pistol.
+        // Raw mouse input still works while right click is held for ADS.
         event.setCanceled(true);
         PacketDistributor.sendToServer(new ShootPayload());
         minecraft.player.swing(InteractionHand.MAIN_HAND);
