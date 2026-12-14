@@ -1,8 +1,8 @@
 package com.gugan.item;
 
-import com.gugan.api.GunFiredEvent;
 import com.gugan.entity.BulletEntity;
 import com.gugan.registry.ModDataComponents;
+import com.gugan.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,13 +13,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.List;
 import java.util.Locale;
@@ -28,9 +29,8 @@ import java.util.function.Supplier;
 /**
  * Firearm with an internal magazine.
  *
- * <p>The gun stores {@code gugan:ammo} rounds. Shooting consumes one round from
- * the gun; pressing R (handled by {@link com.gugan.network.ReloadHandler})
- * loads rounds from the player's inventory. There is no durability.</p>
+ * <p>Right click holds the aim (no shot). Left click fires through
+ * {@link com.gugan.network.ShootHandler}. Aiming reduces the spread.</p>
  */
 public class GunItem extends Item {
     private final GunStats stats;
@@ -45,35 +45,34 @@ public class GunItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-
-        if (player.getCooldowns().isOnCooldown(this)) {
-            return InteractionResultHolder.fail(stack);
-        }
-
         int ammo = stack.getOrDefault(ModDataComponents.AMMO.get(), 0);
+
         if (!player.isCreative() && ammo <= 0) {
             if (!level.isClientSide) {
                 player.displayClientMessage(Component.translatable("message.gugan.gun_empty"), true);
                 level.playSound(null, player.getX(), player.getEyeY(), player.getZ(),
-                        SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.9F);
+                        SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.35F, 1.9F);
             }
             return InteractionResultHolder.fail(stack);
         }
 
-        if (level instanceof ServerLevel serverLevel) {
-            fire(serverLevel, player);
-            if (!player.isCreative()) {
-                stack.set(ModDataComponents.AMMO.get(), Math.max(0, ammo - 1));
-            }
-            player.getCooldowns().addCooldown(this, stats.cooldownTicks());
-            NeoForge.EVENT_BUS.post(new GunFiredEvent(player, stack));
-        }
+        // Hold right click to aim. Left click fires via the shoot packet.
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
+    }
 
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        return 72000;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.NONE;
     }
 
     /** Spawns the bullet, muzzle flash and gunshot sound on the server. */
-    protected void fire(ServerLevel level, Player player) {
+    public void fire(ServerLevel level, Player player, boolean aimed) {
         Vec3 start = player.getEyePosition();
         Vec3 direction = player.getViewVector(1.0F);
         Vec3 muzzle = start.add(direction.scale(0.6D));
@@ -82,16 +81,19 @@ public class GunItem extends Item {
         BulletEntity bullet = new BulletEntity(level, player, stats.damage(),
                 stats.headshotMultiplier(), maxLifeTicks);
         bullet.setPos(muzzle.x, muzzle.y, muzzle.z);
-        bullet.shoot(direction.x, direction.y, direction.z, BulletEntity.SPEED, 0.0F);
+        float spread = aimed ? stats.aimSpread() : stats.hipSpread();
+        bullet.shoot(direction.x, direction.y, direction.z, BulletEntity.SPEED, spread);
         level.addFreshEntity(bullet);
 
+        // Small flash: do not block the center of the screen.
         level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z,
-                4, 0.03D, 0.03D, 0.03D, 0.01D);
+                2, 0.02D, 0.02D, 0.02D, 0.005D);
         level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z,
-                2, 0.02D, 0.02D, 0.02D, 0.0D);
+                1, 0.008D, 0.008D, 0.008D, 0.0D);
 
         level.playSound(null, player.getX(), player.getEyeY(), player.getZ(),
-                SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.2F, 1.35F);
+                ModSounds.M1911_SHOT.get(), SoundSource.PLAYERS, 1.0F,
+                aimed ? 1.02F : 0.98F);
     }
 
     @Override

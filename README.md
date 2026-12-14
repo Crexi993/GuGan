@@ -137,6 +137,7 @@ com.gugan
 - [Описание для Modrinth](docs/MODRINTH.md)
 - [Версия 0.0.1](docs/MODRINTH-0.0.1.md) и [0.0.2](docs/MODRINTH-0.0.2.md)
 - [Метаданные загрузки](docs/MODRINTH-METADATA.md)
+- [План 0.0.3-ALPHA](docs/PLAN-0.0.3.md)
 
 ## Ограничения прототипа
 

@@ -2,7 +2,10 @@
   "itemGroup.gugan": "GuGan",
   "item.gugan.m1911": "M1911",
   "item.gugan.acp_45": ".45 ACP Cartridges",
+  "item.gugan.casing": ".45 ACP Casing",
   "item.gugan.iron_gear": "Iron Gear",
+  "block.gugan.gun_workbench": "Gun Workbench",
+  "container.gugan.gun_workbench": "Gun Workbench",
   "tooltip.gugan.m1911.desc": "Semi-automatic pistol chambered in .45 ACP",
   "tooltip.gugan.gun.loaded": "Loaded: %s / %s",
   "tooltip.gugan.gun.ammo": "Ammo: %s",
@@ -15,5 +18,12 @@
   "hud.gugan.total": "+%s",
   "hud.gugan.reloading": "Reloading...",
   "key.categories.gugan": "GuGan",
-  "key.gugan.reload": "Reload"
+  "key.gugan.reload": "Reload",
+  "gui.gugan.craft": "Craft",
+  "gui.gugan.recipe": "Blueprint",
+  "gui.gugan.recipe.m1911": "M1911",
+  "gui.gugan.recipe.casing": "Casings",
+  "gui.gugan.recipe.acp_45": "Ammo",
+  "subtitles.gugan.m1911_shot": "M1911 fires",
+  "subtitles.gugan.m1911_reload": "M1911 reloads"
 }

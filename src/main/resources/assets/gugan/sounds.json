@@ -1,0 +1,22 @@
+{
+  "m1911_shot": {
+    "subtitle": "subtitles.gugan.m1911_shot",
+    "sounds": [
+      {
+        "name": "gugan:m1911_shot",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "m1911_reload": {
+    "subtitle": "subtitles.gugan.m1911_reload",
+    "sounds": [
+      {
+        "name": "gugan:m1911_reload",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

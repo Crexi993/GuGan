@@ -12,8 +12,9 @@ import java.util.function.Supplier;
 /** The M1911: a .45 ACP semi-automatic pistol with a 7-round magazine. */
 public class M1911Item extends GunItem {
     public M1911Item(Item.Properties properties, Supplier<? extends Item> ammoItem) {
-        // 7 damage, 12 ticks between shots, 48 blocks, 1.5x headshot, 7 rounds.
-        super(properties, new GunStats(7.0F, 12, 48.0D, 1.5F, 7), ammoItem);
+        // 7 damage, 12 ticks between shots, 48 blocks, 1.5x headshot, 7 rounds,
+        // 2.0° hip spread, 0.25° aimed spread.
+        super(properties, new GunStats(7.0F, 12, 48.0D, 1.5F, 7, 2.0F, 0.25F), ammoItem);
     }
 
     @Override

@@ -22,7 +22,9 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.M1911.get());
                         output.accept(ModItems.ACP_45.get());
+                        output.accept(ModItems.CASING.get());
                         output.accept(ModItems.IRON_GEAR.get());
+                        output.accept(ModItems.GUN_BENCH.get());
                     })
                     .build());
 

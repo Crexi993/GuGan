@@ -2,6 +2,7 @@ package com.gugan.registry;
 
 import com.gugan.GuGan;
 import com.gugan.item.M1911Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -18,6 +19,15 @@ public final class ModItems {
     /** Ammunition: one .45 ACP cartridge. */
     public static final DeferredItem<Item> ACP_45 =
             ITEMS.registerSimpleItem("acp_45", new Item.Properties().stacksTo(64));
+
+    /** Empty .45 ACP casing, recovered after shooting. */
+    public static final DeferredItem<Item> CASING =
+            ITEMS.registerSimpleItem("casing", new Item.Properties().stacksTo(64));
+
+    /** The 2-block gun workbench item. */
+    public static final DeferredItem<BlockItem> GUN_BENCH =
+            ITEMS.register("gun_workbench", () -> new BlockItem(
+                    ModBlocks.GUN_BENCH.get(), new Item.Properties()));
 
     /** The M1911 pistol: no durability, 7-round internal magazine. */
     public static final DeferredItem<M1911Item> M1911 =

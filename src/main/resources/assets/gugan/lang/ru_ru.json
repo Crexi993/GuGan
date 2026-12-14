@@ -2,7 +2,10 @@
   "itemGroup.gugan": "GuGan",
   "item.gugan.m1911": "Пистолет M1911",
   "item.gugan.acp_45": "Патроны .45 ACP",
+  "item.gugan.casing": "Гильза .45 ACP",
   "item.gugan.iron_gear": "Железная шестерёнка",
+  "block.gugan.gun_workbench": "Оружейный верстак",
+  "container.gugan.gun_workbench": "Оружейный верстак",
   "tooltip.gugan.m1911.desc": "Самозарядный пистолет под патрон .45 ACP",
   "tooltip.gugan.gun.loaded": "Заряжено: %s / %s",
   "tooltip.gugan.gun.ammo": "Патроны: %s",
@@ -15,5 +18,12 @@
   "hud.gugan.total": "+%s",
   "hud.gugan.reloading": "Перезарядка...",
   "key.categories.gugan": "GuGan",
-  "key.gugan.reload": "Перезарядка"
+  "key.gugan.reload": "Перезарядка",
+  "gui.gugan.craft": "Собрать",
+  "gui.gugan.recipe": "Чертёж",
+  "gui.gugan.recipe.m1911": "M1911",
+  "gui.gugan.recipe.casing": "Гильзы",
+  "gui.gugan.recipe.acp_45": "Патроны",
+  "subtitles.gugan.m1911_shot": "Выстрел M1911",
+  "subtitles.gugan.m1911_reload": "Перезарядка M1911"
 }

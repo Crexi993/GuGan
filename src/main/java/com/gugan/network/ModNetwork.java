@@ -12,5 +12,13 @@ public final class ModNetwork {
                 ReloadPayload.TYPE,
                 ReloadPayload.STREAM_CODEC,
                 ReloadHandler::handle);
+        event.registrar("1").playToServer(
+                ShootPayload.TYPE,
+                ShootPayload.STREAM_CODEC,
+                ShootHandler::handle);
+        event.registrar("1").playToServer(
+                CraftRequestPayload.TYPE,
+                CraftRequestPayload.STREAM_CODEC,
+                CraftHandler::handle);
     }
 }

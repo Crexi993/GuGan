@@ -1,32 +1,32 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_iron_ingot": {
+    "has_iron": {
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "minecraft:iron_ingot"
           }
         ]
-      },
-      "trigger": "minecraft:inventory_changed"
+      }
     },
     "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "gugan:acp_45"
-      },
-      "trigger": "minecraft:recipe_unlocked"
+        "recipe": "gugan:gun_workbench"
+      }
     }
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_iron_ingot"
+      "has_iron",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "gugan:acp_45"
+      "gugan:gun_workbench"
     ]
   }
 }

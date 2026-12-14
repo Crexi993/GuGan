@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "gugan:block/gun_workbench_left"
+    },
+    "facing=east": {
+      "model": "gugan:block/gun_workbench_left",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "gugan:block/gun_workbench_left",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gugan:block/gun_workbench_left",
+      "y": 270
+    }
+  }
+}

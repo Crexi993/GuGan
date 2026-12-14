@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.3-ALPHA
+
+- Left click fires; right click holds the aim (aiming reduces spread and FOV).
+- Smaller muzzle flash; custom M1911 shot and reload sounds.
+- New `.45 ACP` casing item: 1 iron ingot + 1 nugget -> 32 casings.
+- 8 casings + 1 gunpowder -> 8 rounds. 90% of casings are recovered.
+- Added the 2-block-wide gun workbench with a gridless GUI.
+- Workbench recipes: M1911, casings and ammo; old grid recipes removed.
+- Version naming switched from `PROTOTYPE` to `ALPHA`.
+- Third-person grip and first-person position adjusted.
+
 ## 0.0.2-PROTOTYPE
 
 - Added a 7-round internal magazine to the M1911.
