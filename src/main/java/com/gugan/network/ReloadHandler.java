@@ -64,8 +64,7 @@ public final class ReloadHandler {
         player.getCooldowns().addCooldown(gun, RELOAD_TICKS);
 
         player.displayClientMessage(Component.translatable("message.gugan.reloaded", toLoad), true);
-        player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(),
-                com.gugan.registry.ModSounds.M1911_RELOAD.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        // Reload sound is played by the client for instant feedback.
         NeoForge.EVENT_BUS.post(new GunReloadEvent(player, gunStack, toLoad));
     }
 

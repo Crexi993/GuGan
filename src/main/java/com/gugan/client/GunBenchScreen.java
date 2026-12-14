@@ -97,7 +97,7 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
             int y = topPos + 178;
             graphics.renderItem(ingredient.icon(), x + 4, y + 4);
             int color = have >= ingredient.count() ? 0xFF9FE08A : 0xFFFF8A80;
-            graphics.drawString(font, have + "/" + ingredient.count(), x + 4, y + 22, color, false);
+            graphics.drawString(font, have + "/" + ingredient.count(), x + 22, y + 7, color, false);
         }
     }
 
