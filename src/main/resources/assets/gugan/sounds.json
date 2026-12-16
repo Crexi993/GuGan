@@ -18,5 +18,45 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "deagle_shot": {
+    "subtitle": "subtitles.gugan.deagle_shot",
+    "sounds": [
+      {
+        "name": "gugan:deagle_shot",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "deagle_reload": {
+    "subtitle": "subtitles.gugan.deagle_reload",
+    "sounds": [
+      {
+        "name": "gugan:deagle_reload",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine_gun_shot": {
+    "subtitle": "subtitles.gugan.machine_gun_shot",
+    "sounds": [
+      {
+        "name": "gugan:machine_gun_shot",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine_gun_reload": {
+    "subtitle": "subtitles.gugan.machine_gun_reload",
+    "sounds": [
+      {
+        "name": "gugan:machine_gun_reload",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

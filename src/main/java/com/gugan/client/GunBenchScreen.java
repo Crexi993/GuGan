@@ -20,10 +20,12 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
     private static final int CARD_Y = 18;
     private static final int CARD_W = 84;
     private static final int CARD_H = 34;
+    private static final int PAGE_SIZE = 3;
     private static final int[] CARD_X = {20, 118, 216};
-    private static final int[] BIN_X = {18, 68, 118, 168};
+    private static final int[] BIN_X = {16, 56, 96, 136, 176};
 
     private int selected;
+    private int page;
 
     public GunBenchScreen(GunBenchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -42,6 +44,7 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderCards(graphics);
+        renderPager(graphics);
         renderPreview(graphics);
         renderStats(graphics);
         renderIngredients(graphics);
@@ -49,11 +52,15 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
     }
 
     private void renderCards(GuiGraphics graphics) {
-        for (int i = 0; i < GunBenchRecipes.RECIPES.size(); i++) {
-            GunBenchRecipes.Recipe recipe = GunBenchRecipes.RECIPES.get(i);
+        for (int i = 0; i < PAGE_SIZE; i++) {
+            int index = page * PAGE_SIZE + i;
+            if (index >= GunBenchRecipes.RECIPES.size()) {
+                break;
+            }
+            GunBenchRecipes.Recipe recipe = GunBenchRecipes.RECIPES.get(index);
             int x = leftPos + CARD_X[i];
             int y = topPos + CARD_Y;
-            if (i == selected) {
+            if (index == selected) {
                 graphics.fill(x - 1, y - 1, x + CARD_W + 1, y + CARD_H + 1, 0xFFFFD166);
             }
             ItemStack icon = recipe.result().get();
@@ -62,6 +69,18 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
             graphics.drawString(font, Component.translatable(recipe.titleKey()),
                     x + 34, y + 13, 0xFF20242B, false);
         }
+    }
+
+    private void renderPager(GuiGraphics graphics) {
+        int pages = (GunBenchRecipes.RECIPES.size() + PAGE_SIZE - 1) / PAGE_SIZE;
+        if (page > 0) {
+            graphics.drawString(font, Component.literal("<"), leftPos + 7, topPos + 5, 0xFFFFD166, false);
+        }
+        if (page + 1 < pages) {
+            graphics.drawString(font, Component.literal(">"), leftPos + imageWidth - 14, topPos + 5, 0xFFFFD166, false);
+        }
+        graphics.drawCenteredString(font, Component.literal((page + 1) + "/" + pages),
+                leftPos + imageWidth / 2, topPos + 5, 0xFFB8C4D4);
     }
 
     private void renderPreview(GuiGraphics graphics) {
@@ -94,9 +113,9 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
             int have = GunBenchRecipes.count(menu.player(), ingredient);
             int x = leftPos + BIN_X[i];
             int y = topPos + 178;
-            graphics.renderItem(ingredient.icon(), x + 4, y + 4);
+            graphics.renderItem(ingredient.icon(), x + 3, y + 4);
             int color = have >= ingredient.count() ? 0xFF9FE08A : 0xFFFF8A80;
-            graphics.drawString(font, have + "/" + ingredient.count(), x + 22, y + 7, color, false);
+            graphics.drawString(font, have + "/" + ingredient.count(), x + 20, y + 7, color, false);
         }
     }
 
@@ -111,10 +130,27 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         double mx = mouseX - leftPos;
         double my = mouseY - topPos;
-        for (int i = 0; i < GunBenchRecipes.RECIPES.size(); i++) {
+        int pages = (GunBenchRecipes.RECIPES.size() + PAGE_SIZE - 1) / PAGE_SIZE;
+        if (my >= 2 && my <= 18) {
+            if (mx >= 4 && mx <= 22 && page > 0) {
+                page--;
+                selected = page * PAGE_SIZE;
+                return true;
+            }
+            if (mx >= imageWidth - 24 && mx <= imageWidth - 4 && page + 1 < pages) {
+                page++;
+                selected = page * PAGE_SIZE;
+                return true;
+            }
+        }
+        for (int i = 0; i < PAGE_SIZE; i++) {
+            int index = page * PAGE_SIZE + i;
+            if (index >= GunBenchRecipes.RECIPES.size()) {
+                break;
+            }
             if (mx >= CARD_X[i] && mx <= CARD_X[i] + CARD_W
                     && my >= CARD_Y && my <= CARD_Y + CARD_H) {
-                selected = i;
+                selected = index;
                 return true;
             }
         }

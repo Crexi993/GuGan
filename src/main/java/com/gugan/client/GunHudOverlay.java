@@ -30,8 +30,8 @@ public final class GunHudOverlay {
     private GunHudOverlay() {
     }
 
-    public static void startReload() {
-        reloadTicks = 20;
+    public static void startReload(int ticks) {
+        reloadTicks = ticks;
     }
 
     public static void tickReload() {
@@ -65,7 +65,7 @@ public final class GunHudOverlay {
         GunItem gun = (GunItem) gunStack.getItem();
         int current = gunStack.getOrDefault(ModDataComponents.AMMO.get(), 0);
         int capacity = gun.stats().ammoCapacity();
-        int total = current + countAmmo(player);
+        int total = current + countAmmo(player, gun.ammoItem());
 
         Font font = minecraft.font;
         GuiGraphics graphics = event.getGuiGraphics();
@@ -93,11 +93,11 @@ public final class GunHudOverlay {
         graphics.drawString(font, text, x, y, color, true);
     }
 
-    private static int countAmmo(Player player) {
+    private static int countAmmo(Player player, net.minecraft.world.item.Item ammoItem) {
         int count = 0;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.is(ModItems.ACP_45.get())) {
+            if (stack.is(ammoItem)) {
                 count += stack.getCount();
             }
         }

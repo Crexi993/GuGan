@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.4-ALPHA
+
+- Added Desert Eagle (.50 AE, 7 rounds, 12 damage, 18-tick semi-auto).
+- Added PKM (`machine_gun`, 7.62x54mmR, 40 rounds, 3-tick automatic fire, 4.0 damage).
+- Added .50 AE and 7.62x54mmR ammunition and casings, plus the Belt Feed Mechanism.
+- Extended the workbench to 10 recipes, 3 cards per page and 5 ingredient slots.
+- Added new HUD/reload metadata, automatic fire and per-gun casing/ammo handling.
+- Fixed the ADS HUD, workbench inventory sync and shield blocking while aiming.
+
 ## 0.0.3-ALPHA
 
 - Left click fires; right click holds the aim (aiming reduces spread and FOV).

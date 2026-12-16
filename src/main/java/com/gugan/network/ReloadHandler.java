@@ -45,7 +45,7 @@ public final class ReloadHandler {
             return;
         }
 
-        int available = countAmmo(player);
+        int available = countAmmo(player, gun.ammoItem());
         int toLoad = player.isCreative()
                 ? capacity - current
                 : Math.min(capacity - current, available);
@@ -58,34 +58,34 @@ public final class ReloadHandler {
         }
 
         if (!player.isCreative()) {
-            consumeAmmo(player, toLoad);
+            consumeAmmo(player, toLoad, gun.ammoItem());
         }
         gunStack.set(ModDataComponents.AMMO.get(), current + toLoad);
-        player.getCooldowns().addCooldown(gun, RELOAD_TICKS);
+        player.getCooldowns().addCooldown(gun, gun.reloadTicks());
 
         player.displayClientMessage(Component.translatable("message.gugan.reloaded", toLoad), true);
         // Reload sound is played by the client for instant feedback.
         NeoForge.EVENT_BUS.post(new GunReloadEvent(player, gunStack, toLoad));
     }
 
-    private static int countAmmo(Player player) {
+    private static int countAmmo(Player player, net.minecraft.world.item.Item ammoItem) {
         Inventory inventory = player.getInventory();
         int count = 0;
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
-            if (stack.is(ModItems.ACP_45.get())) {
+            if (stack.is(ammoItem)) {
                 count += stack.getCount();
             }
         }
         return count;
     }
 
-    private static void consumeAmmo(Player player, int amount) {
+    private static void consumeAmmo(Player player, int amount, net.minecraft.world.item.Item ammoItem) {
         Inventory inventory = player.getInventory();
         int remaining = amount;
         for (int i = 0; i < inventory.getContainerSize() && remaining > 0; i++) {
             ItemStack stack = inventory.getItem(i);
-            if (!stack.is(ModItems.ACP_45.get())) {
+            if (!stack.is(ammoItem)) {
                 continue;
             }
             int taken = Math.min(remaining, stack.getCount());

@@ -2,12 +2,14 @@ package com.gugan.item;
 
 import com.gugan.entity.BulletEntity;
 import com.gugan.registry.ModDataComponents;
+import com.gugan.registry.ModItems;
 import com.gugan.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -36,11 +38,31 @@ import java.util.function.Supplier;
 public class GunItem extends Item {
     private final GunStats stats;
     private final Supplier<? extends Item> ammoItem;
+    private final Supplier<? extends Item> casingItem;
+    private final Supplier<SoundEvent> shotSound;
+    private final Supplier<SoundEvent> reloadSound;
+    private final int reloadTicks;
+    private final float adsX;
+    private final float adsY;
 
+    /** Keeps the 0.0.3 constructor contract and M1911 defaults. */
     public GunItem(Properties properties, GunStats stats, Supplier<? extends Item> ammoItem) {
+        this(properties, stats, ammoItem, ModItems.CASING, ModSounds.M1911_SHOT,
+                ModSounds.M1911_RELOAD, 20, -0.5F, 0.2345F);
+    }
+
+    public GunItem(Properties properties, GunStats stats, Supplier<? extends Item> ammoItem,
+                   Supplier<? extends Item> casingItem, Supplier<SoundEvent> shotSound,
+                   Supplier<SoundEvent> reloadSound, int reloadTicks, float adsX, float adsY) {
         super(properties);
         this.stats = stats;
         this.ammoItem = ammoItem;
+        this.casingItem = casingItem;
+        this.shotSound = shotSound;
+        this.reloadSound = reloadSound;
+        this.reloadTicks = reloadTicks;
+        this.adsX = adsX;
+        this.adsY = adsY;
     }
 
     @Override
@@ -97,7 +119,7 @@ public class GunItem extends Item {
                 1, 0.008D, 0.008D, 0.008D, 0.0D);
 
         level.playSound(null, player.getX(), player.getEyeY(), player.getZ(),
-                ModSounds.M1911_SHOT.get(), SoundSource.PLAYERS, 1.0F,
+                shotSound.get(), SoundSource.PLAYERS, 1.0F,
                 aimed ? 1.02F : 0.98F);
     }
 
@@ -133,5 +155,34 @@ public class GunItem extends Item {
 
     public Item ammoItem() {
         return ammoItem.get();
+    }
+
+    public Item casingItem() {
+        return casingItem.get();
+    }
+
+    public SoundEvent shotSound() {
+        return shotSound.get();
+    }
+
+    public SoundEvent reloadSound() {
+        return reloadSound.get();
+    }
+
+    public int reloadTicks() {
+        return reloadTicks;
+    }
+
+    public float adsX() {
+        return adsX;
+    }
+
+    public float adsY() {
+        return adsY;
+    }
+
+    /** Semi-automatic by default; machine guns override this. */
+    public boolean isAutomatic() {
+        return false;
     }
 }

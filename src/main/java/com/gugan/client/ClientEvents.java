@@ -37,38 +37,52 @@ public final class ClientEvents {
         Player player = minecraft.player;
         while (ClientKeyMappings.RELOAD.consumeClick()) {
             PacketDistributor.sendToServer(new ReloadPayload());
-            GunHudOverlay.startReload();
-            playReloadSound(player);
+            ItemStack gunStack = findGunStack(player);
+            if (gunStack.getItem() instanceof GunItem gun) {
+                GunHudOverlay.startReload(gun.reloadTicks());
+                playReloadSound(player, gun, gunStack);
+            }
+        }
+        // Automatic fire: keep sending shoot packets while LMB is held.
+        if (player != null && minecraft.screen == null
+                && minecraft.options.keyAttack.isDown()
+                && player.getMainHandItem().getItem() instanceof GunItem gun
+                && gun.isAutomatic()) {
+            PacketDistributor.sendToServer(new ShootPayload());
         }
     }
 
-    private static void playReloadSound(Player player) {
+    private static ItemStack findGunStack(Player player) {
         if (player == null) {
-            return;
+            return ItemStack.EMPTY;
         }
         ItemStack gunStack = player.getMainHandItem();
         if (!(gunStack.getItem() instanceof GunItem)) {
             gunStack = player.getOffhandItem();
         }
-        if (!(gunStack.getItem() instanceof GunItem gun)) {
+        return gunStack;
+    }
+
+    private static void playReloadSound(Player player, GunItem gun, ItemStack gunStack) {
+        if (player == null) {
             return;
         }
         int current = gunStack.getOrDefault(ModDataComponents.AMMO.get(), 0);
         if (current >= gun.stats().ammoCapacity()) {
             return;
         }
-        if (!player.isCreative() && countAmmo(player) <= 0) {
+        if (!player.isCreative() && countAmmo(player, gun.ammoItem()) <= 0) {
             return;
         }
         Minecraft.getInstance().getSoundManager().play(
-                SimpleSoundInstance.forUI(ModSounds.M1911_RELOAD.get(), 1.0F, 1.0F));
+                SimpleSoundInstance.forUI(gun.reloadSound(), 1.0F, 1.0F));
     }
 
-    private static int countAmmo(Player player) {
+    private static int countAmmo(Player player, net.minecraft.world.item.Item ammoItem) {
         int count = 0;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.is(ModItems.ACP_45.get())) {
+            if (stack.is(ammoItem)) {
                 count += stack.getCount();
             }
         }
@@ -105,7 +119,8 @@ public final class ClientEvents {
             return;
         }
         // Raise the gun so its top sits at the crosshair line; keep it centred.
-        event.getPoseStack().translate(-0.5F, 0.2345F, 0.0F);
+        GunItem gun = (GunItem) event.getItemStack().getItem();
+        event.getPoseStack().translate(gun.adsX(), gun.adsY(), 0.0F);
     }
 
     @SubscribeEvent

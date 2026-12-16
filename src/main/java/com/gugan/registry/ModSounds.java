@@ -17,6 +17,14 @@ public final class ModSounds {
             register("m1911_shot");
     public static final DeferredHolder<SoundEvent, SoundEvent> M1911_RELOAD =
             register("m1911_reload");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEAGLE_SHOT =
+            register("deagle_shot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEAGLE_RELOAD =
+            register("deagle_reload");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MACHINE_GUN_SHOT =
+            register("machine_gun_shot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MACHINE_GUN_RELOAD =
+            register("machine_gun_reload");
 
     private ModSounds() {
     }

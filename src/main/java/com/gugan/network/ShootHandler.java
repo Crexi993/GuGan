@@ -39,6 +39,8 @@ public final class ShootHandler {
             player.displayClientMessage(Component.translatable("message.gugan.gun_empty"), true);
             player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(),
                     SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.35F, 1.9F);
+            // Avoid chat spam while an automatic trigger is held on an empty gun.
+            player.getCooldowns().addCooldown(gun, 4);
             return;
         }
 
@@ -52,7 +54,7 @@ public final class ShootHandler {
         if (!player.isCreative()) {
             stack.set(ModDataComponents.AMMO.get(), Math.max(0, ammo - 1));
             if (player.getRandom().nextFloat() < CASING_RECOVERY_CHANCE) {
-                ItemStack casing = new ItemStack(ModItems.CASING.get());
+                ItemStack casing = new ItemStack(gun.casingItem());
                 if (!player.getInventory().add(casing)) {
                     player.drop(casing, false);
                 }

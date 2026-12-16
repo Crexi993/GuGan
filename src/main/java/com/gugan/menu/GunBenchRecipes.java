@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** Hardcoded gridless workbench recipes for 0.0.3. */
+/** Hardcoded gridless workbench recipes for 0.0.4. */
 public final class GunBenchRecipes {
     public record Ingredient(Supplier<? extends Item> item, int count) {
         public ItemStack stack() {
@@ -45,7 +45,56 @@ public final class GunBenchRecipes {
                             new Ingredient(ModItems.CASING, 8),
                             new Ingredient(() -> Items.GUNPOWDER, 1)
                     ),
-                    () -> new ItemStack(ModItems.ACP_45.get(), 8))
+                    () -> new ItemStack(ModItems.ACP_45.get(), 8)),
+            new Recipe("desert_eagle", "gui.gugan.recipe.desert_eagle",
+                    List.of(
+                            new Ingredient(() -> Items.IRON_INGOT, 5),
+                            new Ingredient(() -> Items.IRON_BLOCK, 1),
+                            new Ingredient(ModItems.IRON_GEAR, 2),
+                            new Ingredient(() -> Items.GUNPOWDER, 1),
+                            new Ingredient(() -> Items.REDSTONE, 2)
+                    ),
+                    () -> new ItemStack(ModItems.DESERT_EAGLE.get())),
+            new Recipe("casing_50ae", "gui.gugan.recipe.casing_50ae",
+                    List.of(
+                            new Ingredient(() -> Items.IRON_INGOT, 1),
+                            new Ingredient(() -> Items.IRON_NUGGET, 1)
+                    ),
+                    () -> new ItemStack(ModItems.CASING_50AE.get(), 16)),
+            new Recipe("ammo_50ae", "gui.gugan.recipe.ammo_50ae",
+                    List.of(
+                            new Ingredient(ModItems.CASING_50AE, 8),
+                            new Ingredient(() -> Items.GUNPOWDER, 1)
+                    ),
+                    () -> new ItemStack(ModItems.AMMO_50AE.get(), 8)),
+            new Recipe("belt_feed", "gui.gugan.recipe.belt_feed",
+                    List.of(
+                            new Ingredient(() -> Items.IRON_INGOT, 2),
+                            new Ingredient(ModItems.IRON_GEAR, 1),
+                            new Ingredient(() -> Items.REDSTONE, 1)
+                    ),
+                    () -> new ItemStack(ModItems.BELT_FEED.get())),
+            new Recipe("machine_gun", "gui.gugan.recipe.machine_gun",
+                    List.of(
+                            new Ingredient(() -> Items.IRON_INGOT, 10),
+                            new Ingredient(() -> Items.IRON_BLOCK, 2),
+                            new Ingredient(ModItems.BELT_FEED, 2),
+                            new Ingredient(() -> Items.DIAMOND, 2),
+                            new Ingredient(() -> Items.REDSTONE, 4)
+                    ),
+                    () -> new ItemStack(ModItems.MACHINE_GUN.get())),
+            new Recipe("casing_762x54", "gui.gugan.recipe.casing_762x54",
+                    List.of(
+                            new Ingredient(() -> Items.IRON_INGOT, 1),
+                            new Ingredient(() -> Items.IRON_NUGGET, 1)
+                    ),
+                    () -> new ItemStack(ModItems.CASING_762X54.get(), 16)),
+            new Recipe("ammo_762x54", "gui.gugan.recipe.ammo_762x54",
+                    List.of(
+                            new Ingredient(ModItems.CASING_762X54, 8),
+                            new Ingredient(() -> Items.GUNPOWDER, 1)
+                    ),
+                    () -> new ItemStack(ModItems.AMMO_762X54.get(), 8))
     );
 
     private GunBenchRecipes() {

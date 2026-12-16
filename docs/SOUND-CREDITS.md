@@ -44,3 +44,10 @@ Sound effects:
 5. Если захочешь использовать именно Freesound-оригинал, ищи его по автору
    `nioczkus` и названию `1911 Reload`; у Freesound лицензия будет указана
    отдельно (CC0 / CC BY).
+
+## 0.0.4 sound files — temporary placeholder
+
+deagle_shot.ogg, deagle_reload.ogg, machine_gun_shot.ogg and
+machine_gun_reload.ogg are temporary copies of the M1911 files so the new
+sound events exist in the development build. They must be replaced by the
+verified Pixabay files listed in docs/SPEC-0.0.4.md before a public release.
