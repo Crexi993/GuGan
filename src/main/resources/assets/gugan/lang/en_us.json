@@ -45,5 +45,8 @@
   "subtitles.gugan.deagle_shot": "Desert Eagle fires",
   "subtitles.gugan.deagle_reload": "Desert Eagle reloads",
   "subtitles.gugan.machine_gun_shot": "PKM fires",
-  "subtitles.gugan.machine_gun_reload": "PKM reloads"
+  "subtitles.gugan.machine_gun_reload": "PKM reloads",
+  "item.gugan.acp_45.caliber": ".45 ACP",
+  "item.gugan.ammo_50ae.caliber": ".50 AE",
+  "item.gugan.ammo_762x54.caliber": "7.62×54mmR"
 }

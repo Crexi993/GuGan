@@ -95,7 +95,7 @@
         1.05
       ],
       "rotation": {
-        "angle": 6.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -4.35,
@@ -380,7 +380,7 @@
         2.02
       ],
       "rotation": {
-        "angle": 38.0,
+        "angle": 45.0,
         "axis": "x",
         "origin": [
           0.0,
@@ -458,7 +458,7 @@
         -0.82
       ],
       "rotation": {
-        "angle": -38.0,
+        "angle": -45.0,
         "axis": "x",
         "origin": [
           0.0,
@@ -1157,7 +1157,7 @@
         0.58
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -1235,7 +1235,7 @@
         0.8
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -1313,7 +1313,7 @@
         1.02
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -1391,7 +1391,7 @@
         1.08
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -1538,7 +1538,7 @@
         0.64
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -1616,7 +1616,7 @@
         -0.58
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -1694,7 +1694,7 @@
         0.86
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -1772,7 +1772,7 @@
         0.68
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -1850,7 +1850,7 @@
         0.88
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -2273,7 +2273,7 @@
         0.115
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -0.62,
@@ -2351,7 +2351,7 @@
         0.105
       ],
       "rotation": {
-        "angle": -32.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -0.62,
@@ -4637,7 +4637,7 @@
         1.19
       ],
       "rotation": {
-        "angle": 6.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -4.35,
@@ -4715,7 +4715,7 @@
         -0.97
       ],
       "rotation": {
-        "angle": 6.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -4.35,
@@ -4793,7 +4793,7 @@
         1.615
       ],
       "rotation": {
-        "angle": -7.0,
+        "angle": 0.0,
         "axis": "y",
         "origin": [
           3.92,
@@ -4871,7 +4871,7 @@
         -1.445
       ],
       "rotation": {
-        "angle": 7.0,
+        "angle": 0.0,
         "axis": "y",
         "origin": [
           3.92,
@@ -5570,7 +5570,7 @@
         1.43
       ],
       "rotation": {
-        "angle": 38.0,
+        "angle": 45.0,
         "axis": "x",
         "origin": [
           0.0,
@@ -5648,7 +5648,7 @@
         -1.15
       ],
       "rotation": {
-        "angle": -38.0,
+        "angle": -45.0,
         "axis": "x",
         "origin": [
           0.0,
@@ -5726,7 +5726,7 @@
         0.24
       ],
       "rotation": {
-        "angle": 6.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -4.35,
@@ -8150,7 +8150,7 @@
         0.7
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8228,7 +8228,7 @@
         -0.94
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8306,7 +8306,7 @@
         1.035
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8384,7 +8384,7 @@
         0.26
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8462,7 +8462,7 @@
         0.13
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8540,7 +8540,7 @@
         0.13
       ],
       "rotation": {
-        "angle": 8.0,
+        "angle": 0.0,
         "axis": "z",
         "origin": [
           -5.05,
@@ -8618,7 +8618,7 @@
         -0.8
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -8696,7 +8696,7 @@
         0.9
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -8774,7 +8774,7 @@
         0.58
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -8852,7 +8852,7 @@
         0.58
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -8930,7 +8930,7 @@
         0.7
       ],
       "rotation": {
-        "angle": -15.0,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           -3.05,
@@ -10181,7 +10181,7 @@
         2.04
       ],
       "rotation": {
-        "angle": 55.0,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.62,
@@ -10259,7 +10259,7 @@
         2.16
       ],
       "rotation": {
-        "angle": 61.363636,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.791348,
@@ -10337,7 +10337,7 @@
         2.26
       ],
       "rotation": {
-        "angle": 67.727273,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.931032,
@@ -10415,7 +10415,7 @@
         2.33
       ],
       "rotation": {
-        "angle": 74.090909,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.037329,
@@ -10493,7 +10493,7 @@
         2.38
       ],
       "rotation": {
-        "angle": 80.454545,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.10893,
@@ -10571,7 +10571,7 @@
         2.4
       ],
       "rotation": {
-        "angle": 86.818182,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.144952,
@@ -10649,7 +10649,7 @@
         2.385
       ],
       "rotation": {
-        "angle": 93.181818,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.144952,
@@ -10727,7 +10727,7 @@
         2.34
       ],
       "rotation": {
-        "angle": 99.545455,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.10893,
@@ -10805,7 +10805,7 @@
         2.165
       ],
       "rotation": {
-        "angle": 105.909091,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           4.037329,
@@ -10883,7 +10883,7 @@
         1.94
       ],
       "rotation": {
-        "angle": 112.272727,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.931032,
@@ -10961,7 +10961,7 @@
         1.675
       ],
       "rotation": {
-        "angle": 118.636364,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.791348,
@@ -11039,7 +11039,7 @@
         1.36
       ],
       "rotation": {
-        "angle": 125.0,
+        "angle": 45.0,
         "axis": "z",
         "origin": [
           3.62,

@@ -142,7 +142,7 @@ public class GunItem extends Item {
                         ammo, stats.ammoCapacity())
                 .withStyle(ChatFormatting.GRAY));
         tooltipComponents.add(Component.translatable("tooltip.gugan.gun.ammo",
-                        Component.translatable(ammoItem.get().getDescriptionId()))
+                        Component.translatable(ammoItem.get().getDescriptionId() + ".caliber"))
                 .withStyle(ChatFormatting.DARK_GRAY));
         tooltipComponents.add(Component.translatable("tooltip.gugan.gun.damage",
                         Component.literal(String.format(Locale.ROOT, "%.1f", stats.damage())))
