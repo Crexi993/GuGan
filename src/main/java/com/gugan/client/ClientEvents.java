@@ -12,14 +12,16 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Client-side game-bus listeners: R reload, LMB shooting, ADS pose. */
@@ -83,12 +85,23 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND
-                || !(event.getItemStack().getItem() instanceof GunItem)) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Player player = minecraft.player;
+        if (player == null) {
             return;
         }
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || !minecraft.player.isUsingItem()) {
+        if (event.getHand() == InteractionHand.OFF_HAND) {
+            // BUG-003: while aiming a gun, hide a shield held in the other hand.
+            if (player.isUsingItem()
+                    && player.getMainHandItem().getItem() instanceof GunItem
+                    && event.getItemStack().is(Items.SHIELD)) {
+                event.setCanceled(true);
+            }
+            return;
+        }
+        if (event.getHand() != InteractionHand.MAIN_HAND
+                || !(event.getItemStack().getItem() instanceof GunItem)
+                || !player.isUsingItem()) {
             return;
         }
         // Raise the gun so its top sits at the crosshair line; keep it centred.
@@ -96,14 +109,20 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderGuiPre(RenderGuiEvent.Pre event) {
+    public static void onRenderGuiLayer(RenderGuiLayerEvent.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.screen != null) {
             return;
         }
-        if (minecraft.player.isUsingItem()
-                && minecraft.player.getMainHandItem().getItem() instanceof GunItem) {
-            // Clean ADS: hide hotbar, crosshair and other HUD elements.
+        // BUG-001: keep the ammo layer alive in ADS; hide only the hotbar,
+        // crosshair and selected-item name that would overlap the sights.
+        if (!minecraft.player.isUsingItem()
+                || !(minecraft.player.getMainHandItem().getItem() instanceof GunItem)) {
+            return;
+        }
+        if (event.getName().equals(VanillaGuiLayers.HOTBAR)
+                || event.getName().equals(VanillaGuiLayers.CROSSHAIR)
+                || event.getName().equals(VanillaGuiLayers.SELECTED_ITEM_NAME)) {
             event.setCanceled(true);
         }
     }

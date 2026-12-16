@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
@@ -57,6 +58,10 @@ public class GunItem extends Item {
         }
 
         // Hold right click to aim. Left click fires via the shoot packet.
+        // If a shield was being used in the other hand, release it before ADS.
+        if (player.getOffhandItem().is(Items.SHIELD) && player.isUsingItem()) {
+            player.stopUsingItem();
+        }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
