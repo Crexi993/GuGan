@@ -23,6 +23,7 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /** Client-side game-bus listeners: R reload, LMB shooting, ADS pose. */
 @EventBusSubscriber(modid = GuGan.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
@@ -45,7 +46,8 @@ public final class ClientEvents {
         }
         // Automatic fire: keep sending shoot packets while LMB is held.
         if (player != null && minecraft.screen == null
-                && minecraft.options.keyAttack.isDown()
+                && GLFW.glfwGetMouseButton(minecraft.getWindow().getWindow(),
+                GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS
                 && player.getMainHandItem().getItem() instanceof GunItem gun
                 && gun.isAutomatic()) {
             PacketDistributor.sendToServer(new ShootPayload());

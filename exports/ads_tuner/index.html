@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GuGan — ADS Tuner</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: #090c11; color: #e8edf5; min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    header { padding: 18px 24px 10px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .2px; }
+    #controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, button {
+      font: inherit; color: #e8edf5; background: #17202d;
+      border: 1px solid #344154; border-radius: 8px; padding: 7px 11px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: #f6c35b; }
+    button.primary { border-color: #f6c35b; color: #ffe6ae; }
+    main { flex: 1; padding: 8px 24px 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    #stage {
+      position: relative; width: min(1120px, 95vw); aspect-ratio: 16 / 9;
+      overflow: hidden; border-radius: 16px; border: 1px solid #1d2a3d;
+      background: radial-gradient(circle at 50% 48%, #162235 0, #0b111a 65%);
+      touch-action: none; user-select: none;
+    }
+    #stage.light {
+      background: radial-gradient(circle at 50% 48%, #f8fafc 0, #d8e1eb 70%);
+      border-color: #8b9aab;
+    }
+    #stage::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+      background-size: 44px 44px; pointer-events: none;
+    }
+    #stage.light::before { opacity: 0; }
+    #gun {
+      position: absolute; left: 50%; top: 50%; width: 78%; height: auto;
+      transform-origin: center center; cursor: grab; user-select: none;
+      filter: drop-shadow(0 15px 18px #0009);
+      will-change: transform;
+    }
+    #gun:active { cursor: grabbing; }
+    #stage.light #gun { mix-blend-mode: multiply; filter: drop-shadow(0 14px 16px #24344733); }
+    #reticle {
+      position: absolute; left: 50%; top: 50%; width: 84px; height: 84px;
+      transform: translate(-50%, -50%); pointer-events: none;
+      filter: drop-shadow(0 0 3px #000b);
+    }
+    #readout { font-family: Consolas, monospace; color: #f6c35b; min-width: 260px; }
+    #hint { color: #8f9db2; font-size: 13px; max-width: 900px; margin: 0; }
+    #copied { color: #9fe08a; font-size: 13px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GuGan · ADS Tuner</h1>
+    <div id="controls">
+      <select id="gunSelect">
+        <option value="pkm">ПКМ (PKM)</option>
+        <option value="deagle">Desert Eagle</option>
+      </select>
+      <button id="centerBtn">Центр</button>
+      <button id="resetBtn">Сброс</button>
+      <button id="copyBtn" class="primary">Копировать смещение</button>
+      <span id="readout"></span>
+    </div>
+  </header>
+  <main>
+    <div id="stage">
+      <img id="gun" alt="Gun" draggable="false">
+      <svg id="reticle" viewBox="0 0 80 80" aria-label="Прицел">
+        <circle cx="40" cy="40" r="24" fill="none" stroke="#f6c35b" stroke-width="2"/>
+        <circle cx="40" cy="40" r="2.4" fill="#ff5b4d"/>
+        <path d="M40 5v25M40 50v25M5 40h25M50 40h25" stroke="#f6c35b" stroke-width="2"/>
+      </svg>
+    </div>
+    <p id="hint">Тяни картинку мышью или двигай стрелками (Shift — крупнее). Колесо мыши / клавиши + − меняют масштаб. Крестик неподвижен — двигай оружие под него. Значения сохраняются для каждого оружия.</p>
+    <p id="copied"></p>
+  </main>
+  <script>
+    const gunSelect = document.getElementById('gunSelect');
+    const stage = document.getElementById('stage');
+    const gun = document.getElementById('gun');
+    const readout = document.getElementById('readout');
+    const copied = document.getElementById('copied');
+
+    const images = { pkm: 'pkm.png', deagle: 'deagle.png' };
+    const defaults = {
+      pkm: { x: 0, y: 0, scale: 0.86 },
+      deagle: { x: 0, y: 0, scale: 0.92 }
+    };
+    const states = {};
+    for (const key of Object.keys(images)) {
+      try { states[key] = { ...defaults[key], ...JSON.parse(localStorage.getItem('gugan-ads-' + key) || '{}') }; }
+      catch (_) { states[key] = { ...defaults[key] }; }
+    }
+    let current = localStorage.getItem('gugan-ads-current') || 'pkm';
+    if (!images[current]) current = 'pkm';
+
+    function state() { return states[current]; }
+    function apply() {
+      const s = state();
+      gun.style.transform = `translate(-50%, -50%) translate(${s.x}px, ${s.y}px) scale(${s.scale})`;
+      readout.textContent = `X ${s.x.toFixed(1)} px · Y ${s.y.toFixed(1)} px · scale ${s.scale.toFixed(2)}`;
+      gun.src = images[current];
+      stage.classList.toggle('light', current === 'pkm');
+      localStorage.setItem('gugan-ads-' + current, JSON.stringify(s));
+      localStorage.setItem('gugan-ads-current', current);
+    }
+    function selectGun(value) {
+      if (!images[value]) return;
+      current = value;
+      gunSelect.value = value;
+      apply();
+    }
+    gunSelect.addEventListener('change', () => selectGun(gunSelect.value));
+    document.getElementById('centerBtn').addEventListener('click', () => { state().x = 0; state().y = 0; apply(); });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      states[current] = { ...defaults[current] };
+      apply();
+    });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const s = state();
+      const text = JSON.stringify({ gun: current, offsetX: +s.x.toFixed(1), offsetY: +s.y.toFixed(1), scale: +s.scale.toFixed(2) });
+      try {
+        await navigator.clipboard.writeText(text);
+        copied.textContent = 'Скопировано: ' + text;
+      } catch (_) {
+        copied.textContent = text;
+      }
+    });
+
+    let drag = null;
+    gun.addEventListener('pointerdown', (event) => {
+      drag = { x: event.clientX, y: event.clientY, ox: state().x, oy: state().y };
+      gun.setPointerCapture(event.pointerId);
+    });
+    gun.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      state().x = drag.ox + event.clientX - drag.x;
+      state().y = drag.oy + event.clientY - drag.y;
+      apply();
+    });
+    gun.addEventListener('pointerup', () => { drag = null; });
+    gun.addEventListener('pointercancel', () => { drag = null; });
+    gun.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const s = state();
+      s.scale = Math.min(2.2, Math.max(0.25, s.scale * (event.deltaY > 0 ? 0.94 : 1.06)));
+      apply();
+    }, { passive: false });
+    window.addEventListener('keydown', (event) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 10 : 1;
+      const s = state();
+      if (event.key === 'ArrowLeft') s.x -= step;
+      if (event.key === 'ArrowRight') s.x += step;
+      if (event.key === 'ArrowUp') s.y -= step;
+      if (event.key === 'ArrowDown') s.y += step;
+      if (event.key === '+' || event.key === '=') s.scale = Math.min(2.2, s.scale * 1.03);
+      if (event.key === '-' || event.key === '_') s.scale = Math.max(0.25, s.scale * 0.97);
+      apply();
+    });
+    selectGun(current);
+  </script>
+</body>
+</html>
