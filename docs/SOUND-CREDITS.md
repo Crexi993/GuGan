@@ -1,4 +1,4 @@
-# Sound credits — GuGan 0.0.3-ALPHA
+# Sound credits — GuGan 0.0.4-ALPHA
 
 Это **Pixabay**, не Freesound. Числа `6248` и `389472` — ID страниц
 Pixabay, а не Freesound. Проверено 14.12.2026.
@@ -33,6 +33,10 @@ Pixabay, а не Freesound. Проверено 14.12.2026.
 Sound effects:
 - “Semi Automatic Rifle/Pistol Shot” by Dev_Guy — Pixabay (AI-generated).
 - “1911 Reload” by freesound_community / nioczkus — Pixabay.
+- “Desert Eagle Gunshot” by elliotlp (Freesound) — Pixabay.
+- “Desert Eagle Reload [Air Soft]” by TheRichardGamer (Freesound) — Pixabay.
+- “MachinegunFire6” by MrLindstrom (Freesound) — Pixabay.
+- “Machine gun reload” by SamsterBirdies (Freesound) — Pixabay.
 
 ## Как подтвердить самому
 
@@ -45,9 +49,18 @@ Sound effects:
    `nioczkus` и названию `1911 Reload`; у Freesound лицензия будет указана
    отдельно (CC0 / CC BY).
 
-## 0.0.4 sound files — temporary placeholder
+## 0.0.4 sounds
 
-deagle_shot.ogg, deagle_reload.ogg, machine_gun_shot.ogg and
-machine_gun_reload.ogg are temporary copies of the M1911 files so the new
-sound events exist in the development build. They must be replaced by the
-verified Pixabay files listed in docs/SPEC-0.0.4.md before a public release.
+All four files were downloaded from Pixabay on 16.12.2026 and converted to
+mono OGG Vorbis at 44.1 kHz:
+
+- `deagle_shot.ogg` — “Desert Eagle Gunshot” by **elliotlp (Freesound)**:
+  https://pixabay.com/sound-effects/film-special-effects-desert-eagle-gunshot-14622/
+- `deagle_reload.ogg` — “Desert Eagle Reload [Air Soft]” by **TheRichardGamer (Freesound)**:
+  https://pixabay.com/sound-effects/film-special-effects-desert-eagle-reload-air-soft-89114/
+- `machine_gun_shot.ogg` — “MachinegunFire6” by **MrLindstrom (Freesound)**:
+  https://pixabay.com/sound-effects/film-special-effects-machinegunfire6-102287/
+- `machine_gun_reload.ogg` — “Machine gun reload” by **SamsterBirdies (Freesound)**:
+  https://pixabay.com/sound-effects/technology-machine-gun-reload-81593/
+
+License on each page: **Pixabay Content License**.
