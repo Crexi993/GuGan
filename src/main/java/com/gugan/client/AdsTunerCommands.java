@@ -76,6 +76,8 @@ public final class AdsTunerCommands {
                 .then(Commands.literal("roll")
                         .then(Commands.argument("degrees", FloatArgumentType.floatArg(-180.0F, 180.0F))
                                 .executes(ctx -> oneRot(ctx, 2))))
+                .then(Commands.literal("undo").executes(AdsTunerCommands::undo))
+                .then(Commands.literal("reset").executes(AdsTunerCommands::reset))
                 .then(Commands.literal("where").executes(AdsTunerCommands::where))
                 .then(Commands.literal("copy").executes(AdsTunerCommands::copy)));
     }
@@ -211,6 +213,31 @@ public final class AdsTunerCommands {
         return 1;
     }
 
+    private static int undo(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (stack.getItem() instanceof GunItem gun) {
+            AdsTuner.ensureGun(gun);
+        }
+        if (!AdsTuner.undo()) {
+            send("Отменять нечего.");
+            return 0;
+        }
+        send("Отменено. " + status());
+        return 1;
+    }
+
+    private static int reset(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        AdsTuner.reset();
+        send("Сброшено к базовым значениям. " + status());
+        return 1;
+    }
+
     private static int copy(CommandContext<CommandSourceStack> context) {
         ItemStack stack = heldGun();
         if (stack.getItem() instanceof GunItem gun) {
@@ -235,7 +262,8 @@ public final class AdsTunerCommands {
         send("/ads left|right|up|down [шаги] — шаг = 0.01 ADS-единицы");
         send("/ads move <dx> <dy> — сдвиг в ADS-единицах; /ads set <x> <y> — абсолют");
         send("/ads rot <pitch> <yaw> <roll> — поворот в градусах; /ads pitch|yaw|roll <градусы>");
-        send("/ads rmove <dpitch> <dyaw> <droll> — довернуть; /ads copy — копировать всё");
+        send("/ads rmove <dpitch> <dyaw> <droll> — довернуть; /ads undo — отменить шаг");
+        send("/ads reset — вернуть базовые значения; /ads copy — копировать всё");
         return 1;
     }
 
