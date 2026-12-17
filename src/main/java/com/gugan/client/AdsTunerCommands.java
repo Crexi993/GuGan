@@ -49,6 +49,12 @@ public final class AdsTunerCommands {
                         .executes(ctx -> step(ctx, 0.0F, -1.0F))
                         .then(Commands.argument("steps", FloatArgumentType.floatArg(0.0F, 1000.0F))
                                 .executes(ctx -> step(ctx, 0.0F, -1.0F))))
+                .then(Commands.literal("y")
+                        .then(Commands.argument("value", FloatArgumentType.floatArg(-100.0F, 100.0F))
+                                .executes(AdsTunerCommands::setY)))
+                .then(Commands.literal("dy")
+                        .then(Commands.argument("delta", FloatArgumentType.floatArg(-100.0F, 100.0F))
+                                .executes(AdsTunerCommands::moveY)))
                 .then(Commands.literal("move")
                         .then(Commands.argument("dx", FloatArgumentType.floatArg(-100.0F, 100.0F))
                                 .then(Commands.argument("dy", FloatArgumentType.floatArg(-100.0F, 100.0F))
@@ -140,6 +146,30 @@ public final class AdsTunerCommands {
         }
         AdsTuner.ensureGun(gun);
         AdsTuner.move(FloatArgumentType.getFloat(context, "dx"), FloatArgumentType.getFloat(context, "dy"));
+        send(status());
+        return 1;
+    }
+
+    private static int setY(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        AdsTuner.set(AdsTuner.x(), FloatArgumentType.getFloat(context, "value"));
+        send(status());
+        return 1;
+    }
+
+    private static int moveY(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        AdsTuner.move(0.0F, FloatArgumentType.getFloat(context, "delta"));
         send(status());
         return 1;
     }
@@ -260,6 +290,7 @@ public final class AdsTunerCommands {
     private static int help(CommandContext<CommandSourceStack> context) {
         send("/ads on|off — постоянный ADS без удержания ПКМ");
         send("/ads left|right|up|down [шаги] — шаг = 0.01 ADS-единицы");
+        send("/ads y <значение> — задать Y; /ads dy <дельта> — сдвинуть Y вверх/вниз");
         send("/ads move <dx> <dy> — сдвиг в ADS-единицах; /ads set <x> <y> — абсолют");
         send("/ads rot <pitch> <yaw> <roll> — поворот в градусах; /ads pitch|yaw|roll <градусы>");
         send("/ads rmove <dpitch> <dyaw> <droll> — довернуть; /ads undo — отменить шаг");
