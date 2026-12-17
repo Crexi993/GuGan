@@ -94,7 +94,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onFov(ComputeFovModifierEvent event) {
         if (event.getPlayer().getMainHandItem().getItem() instanceof GunItem
-                && event.getPlayer().isUsingItem()) {
+                && (event.getPlayer().isUsingItem() || AdsTuner.isEnabled())) {
             event.setNewFovModifier(event.getNewFovModifier() * 0.85F);
         }
     }
@@ -117,12 +117,19 @@ public final class ClientEvents {
         }
         if (event.getHand() != InteractionHand.MAIN_HAND
                 || !(event.getItemStack().getItem() instanceof GunItem)
-                || !player.isUsingItem()) {
+                || (!player.isUsingItem() && !AdsTuner.isEnabled())) {
             return;
         }
         // Raise the gun so its top sits at the crosshair line; keep it centred.
         GunItem gun = (GunItem) event.getItemStack().getItem();
-        event.getPoseStack().translate(gun.adsX(), gun.adsY(), 0.0F);
+        float adsX = gun.adsX();
+        float adsY = gun.adsY();
+        if (AdsTuner.isEnabled()) {
+            AdsTuner.ensureGun(gun);
+            adsX = AdsTuner.x();
+            adsY = AdsTuner.y();
+        }
+        event.getPoseStack().translate(adsX, adsY, 0.0F);
     }
 
     @SubscribeEvent
@@ -133,6 +140,10 @@ public final class ClientEvents {
         }
         // BUG-001: keep the ammo layer alive in ADS; hide only the hotbar,
         // crosshair and selected-item name that would overlap the sights.
+        if (AdsTuner.isEnabled()) {
+            // The tuning mode keeps the hotbar and crosshair visible.
+            return;
+        }
         if (!minecraft.player.isUsingItem()
                 || !(minecraft.player.getMainHandItem().getItem() instanceof GunItem)) {
             return;
