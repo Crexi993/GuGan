@@ -17,12 +17,14 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -116,14 +118,29 @@ public class GunItem extends Item {
     public void fire(ServerLevel level, Player player, boolean aimed) {
         Vec3 start = player.getEyePosition();
         Vec3 direction = player.getViewVector(1.0F);
-        Vec3 muzzle = start.add(direction.scale(0.6D));
+        Vec3 right = direction.cross(new Vec3(0.0D, 1.0D, 0.0D));
+        if (right.lengthSqr() < 1.0E-6D) {
+            right = new Vec3(1.0D, 0.0D, 0.0D);
+        } else {
+            right = right.normalize();
+        }
+        Vec3 muzzle = start.add(direction.scale(0.85D))
+                .add(right.scale(aimed ? 0.10D : 0.28D))
+                .add(0.0D, aimed ? -0.08D : -0.18D, 0.0D);
+        double rayDistance = Math.max(16.0D, stats.range());
+        HitResult viewHit = ProjectileUtil.getHitResultOnViewVector(player,
+                entity -> entity != player && entity.isPickable() && !entity.isSpectator(), rayDistance);
+        Vec3 aimPoint = viewHit.getType() == HitResult.Type.MISS
+                ? start.add(direction.scale(rayDistance))
+                : viewHit.getLocation();
+        Vec3 shotDirection = aimPoint.subtract(muzzle).normalize();
 
         int maxLifeTicks = (int) Math.ceil(stats.range() / BulletEntity.SPEED) + 5;
         BulletEntity bullet = new BulletEntity(level, player, stats.damage(),
                 stats.headshotMultiplier(), maxLifeTicks);
         bullet.setPos(muzzle.x, muzzle.y, muzzle.z);
         float spread = aimed ? stats.aimSpread() : stats.hipSpread();
-        bullet.shoot(direction.x, direction.y, direction.z, BulletEntity.SPEED, spread);
+        bullet.shoot(shotDirection.x, shotDirection.y, shotDirection.z, BulletEntity.SPEED, spread);
         level.addFreshEntity(bullet);
 
         // Small flash: do not block the center of the screen.

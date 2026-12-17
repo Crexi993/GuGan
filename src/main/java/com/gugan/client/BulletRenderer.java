@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -27,6 +28,13 @@ public class BulletRenderer extends EntityRenderer<BulletEntity> {
     @Override
     public void render(BulletEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
                        MultiBufferSource bufferSource, int packedLight) {
+        // Fade the projectile in over its first ticks so it cannot block the
+        // view while leaving the weapon; it is fully opaque at range.
+        float age = entity.tickCount + partialTick;
+        float alpha = Mth.clamp(age / 2.5F, 0.0F, 1.0F);
+        if (alpha <= 0.01F) {
+            return;
+        }
         poseStack.pushPose();
 
         // The model points along +X, so yaw - 90 aligns it with the velocity vector.
@@ -36,8 +44,9 @@ public class BulletRenderer extends EntityRenderer<BulletEntity> {
                 Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
 
         // The model is already built in 1/16 block units, so no extra scaling.
-        VertexConsumer buffer = bufferSource.getBuffer(this.model.renderType(TEXTURE));
-        this.model.renderToBuffer(poseStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, -1);
+        VertexConsumer buffer = bufferSource.getBuffer(RenderType.entityTranslucent(TEXTURE));
+        int color = ((int) (alpha * 255.0F) << 24) | 0xFFFFFF;
+        this.model.renderToBuffer(poseStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, color);
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
