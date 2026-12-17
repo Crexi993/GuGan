@@ -57,6 +57,25 @@ public final class AdsTunerCommands {
                         .then(Commands.argument("x", FloatArgumentType.floatArg(-100.0F, 100.0F))
                                 .then(Commands.argument("y", FloatArgumentType.floatArg(-100.0F, 100.0F))
                                         .executes(AdsTunerCommands::set))))
+                .then(Commands.literal("rot")
+                        .then(Commands.argument("pitch", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                .then(Commands.argument("yaw", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                        .then(Commands.argument("roll", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                                .executes(AdsTunerCommands::rot)))))
+                .then(Commands.literal("rmove")
+                        .then(Commands.argument("dpitch", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                .then(Commands.argument("dyaw", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                        .then(Commands.argument("droll", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                                .executes(AdsTunerCommands::rmove)))))
+                .then(Commands.literal("pitch")
+                        .then(Commands.argument("degrees", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                .executes(ctx -> oneRot(ctx, 0))))
+                .then(Commands.literal("yaw")
+                        .then(Commands.argument("degrees", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                .executes(ctx -> oneRot(ctx, 1))))
+                .then(Commands.literal("roll")
+                        .then(Commands.argument("degrees", FloatArgumentType.floatArg(-180.0F, 180.0F))
+                                .executes(ctx -> oneRot(ctx, 2))))
                 .then(Commands.literal("where").executes(AdsTunerCommands::where))
                 .then(Commands.literal("copy").executes(AdsTunerCommands::copy)));
     }
@@ -84,7 +103,7 @@ public final class AdsTunerCommands {
             return 0;
         }
         AdsTuner.enable(gun);
-        send("ADS-режим включён: " + AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y()));
+        send("ADS-режим включён: " + status());
         return 1;
     }
 
@@ -107,7 +126,7 @@ public final class AdsTunerCommands {
         } catch (IllegalArgumentException ignored) {
         }
         AdsTuner.move(sx * steps * 0.01F, sy * steps * 0.01F);
-        send(AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y()));
+        send(status());
         return 1;
     }
 
@@ -119,7 +138,7 @@ public final class AdsTunerCommands {
         }
         AdsTuner.ensureGun(gun);
         AdsTuner.move(FloatArgumentType.getFloat(context, "dx"), FloatArgumentType.getFloat(context, "dy"));
-        send(AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y()));
+        send(status());
         return 1;
     }
 
@@ -131,7 +150,54 @@ public final class AdsTunerCommands {
         }
         AdsTuner.ensureGun(gun);
         AdsTuner.set(FloatArgumentType.getFloat(context, "x"), FloatArgumentType.getFloat(context, "y"));
-        send(AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y()));
+        send(status());
+        return 1;
+    }
+
+    private static int rot(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        AdsTuner.setRotation(FloatArgumentType.getFloat(context, "pitch"),
+                FloatArgumentType.getFloat(context, "yaw"),
+                FloatArgumentType.getFloat(context, "roll"));
+        send(status());
+        return 1;
+    }
+
+    private static int rmove(CommandContext<CommandSourceStack> context) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        AdsTuner.moveRotation(FloatArgumentType.getFloat(context, "dpitch"),
+                FloatArgumentType.getFloat(context, "dyaw"),
+                FloatArgumentType.getFloat(context, "droll"));
+        send(status());
+        return 1;
+    }
+
+    private static int oneRot(CommandContext<CommandSourceStack> context, int axis) {
+        ItemStack stack = heldGun();
+        if (!(stack.getItem() instanceof GunItem gun)) {
+            send("Возьми оружие в основную руку.");
+            return 0;
+        }
+        AdsTuner.ensureGun(gun);
+        float degrees = FloatArgumentType.getFloat(context, "degrees");
+        float pitch = AdsTuner.pitch();
+        float yaw = AdsTuner.yaw();
+        float roll = AdsTuner.roll();
+        if (axis == 0) pitch = degrees;
+        if (axis == 1) yaw = degrees;
+        if (axis == 2) roll = degrees;
+        AdsTuner.setRotation(pitch, yaw, roll);
+        send(status());
         return 1;
     }
 
@@ -141,7 +207,7 @@ public final class AdsTunerCommands {
             AdsTuner.ensureGun(gun);
         }
         String state = AdsTuner.isEnabled() ? "ON" : "OFF";
-        send("ADS " + state + " " + AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y()));
+        send("ADS " + state + " " + status());
         return 1;
     }
 
@@ -150,7 +216,9 @@ public final class AdsTunerCommands {
         if (stack.getItem() instanceof GunItem gun) {
             AdsTuner.ensureGun(gun);
         }
-        String text = AdsTuner.gunId() + " adsX=" + fmt(AdsTuner.x()) + " adsY=" + fmt(AdsTuner.y());
+        String text = AdsTuner.gunId() + " adsX=" + fmt(AdsTuner.x()) + " adsY=" + fmt(AdsTuner.y())
+                + " adsPitch=" + fmt(AdsTuner.pitch()) + " adsYaw=" + fmt(AdsTuner.yaw())
+                + " adsRoll=" + fmt(AdsTuner.roll());
         Minecraft.getInstance().keyboardHandler.setClipboard(text);
         Component clickable = Component.literal(text).withStyle(style -> style
                 .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, text))
@@ -166,8 +234,15 @@ public final class AdsTunerCommands {
         send("/ads on|off — постоянный ADS без удержания ПКМ");
         send("/ads left|right|up|down [шаги] — шаг = 0.01 ADS-единицы");
         send("/ads move <dx> <dy> — сдвиг в ADS-единицах; /ads set <x> <y> — абсолют");
-        send("/ads copy — скопировать adsX/adsY в буфер обмена");
+        send("/ads rot <pitch> <yaw> <roll> — поворот в градусах; /ads pitch|yaw|roll <градусы>");
+        send("/ads rmove <dpitch> <dyaw> <droll> — довернуть; /ads copy — копировать всё");
         return 1;
+    }
+
+    private static String status() {
+        return AdsTuner.gunId() + " X=" + fmt(AdsTuner.x()) + " Y=" + fmt(AdsTuner.y())
+                + " P=" + fmt(AdsTuner.pitch()) + " Yw=" + fmt(AdsTuner.yaw())
+                + " R=" + fmt(AdsTuner.roll());
     }
 
     private static String fmt(float value) {

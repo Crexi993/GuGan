@@ -44,16 +44,27 @@ public class GunItem extends Item {
     private final int reloadTicks;
     private final float adsX;
     private final float adsY;
+    private final float adsPitch;
+    private final float adsYaw;
+    private final float adsRoll;
 
     /** Keeps the 0.0.3 constructor contract and M1911 defaults. */
     public GunItem(Properties properties, GunStats stats, Supplier<? extends Item> ammoItem) {
         this(properties, stats, ammoItem, ModItems.CASING, ModSounds.M1911_SHOT,
-                ModSounds.M1911_RELOAD, 20, -0.5F, 0.2345F);
+                ModSounds.M1911_RELOAD, 20, -0.5F, 0.2345F, 0.0F, 0.0F, 0.0F);
     }
 
     public GunItem(Properties properties, GunStats stats, Supplier<? extends Item> ammoItem,
                    Supplier<? extends Item> casingItem, Supplier<SoundEvent> shotSound,
                    Supplier<SoundEvent> reloadSound, int reloadTicks, float adsX, float adsY) {
+        this(properties, stats, ammoItem, casingItem, shotSound, reloadSound, reloadTicks,
+                adsX, adsY, 0.0F, 0.0F, 0.0F);
+    }
+
+    public GunItem(Properties properties, GunStats stats, Supplier<? extends Item> ammoItem,
+                   Supplier<? extends Item> casingItem, Supplier<SoundEvent> shotSound,
+                   Supplier<SoundEvent> reloadSound, int reloadTicks, float adsX, float adsY,
+                   float adsPitch, float adsYaw, float adsRoll) {
         super(properties);
         this.stats = stats;
         this.ammoItem = ammoItem;
@@ -63,6 +74,9 @@ public class GunItem extends Item {
         this.reloadTicks = reloadTicks;
         this.adsX = adsX;
         this.adsY = adsY;
+        this.adsPitch = adsPitch;
+        this.adsYaw = adsYaw;
+        this.adsRoll = adsRoll;
     }
 
     @Override
@@ -179,6 +193,18 @@ public class GunItem extends Item {
 
     public float adsY() {
         return adsY;
+    }
+
+    public float adsPitch() {
+        return adsPitch;
+    }
+
+    public float adsYaw() {
+        return adsYaw;
+    }
+
+    public float adsRoll() {
+        return adsRoll;
     }
 
     /** Semi-automatic by default; machine guns override this. */

@@ -9,6 +9,9 @@ public final class AdsTuner {
     private static String gunId = "";
     private static float x;
     private static float y;
+    private static float pitch;
+    private static float yaw;
+    private static float roll;
 
     private AdsTuner() {
     }
@@ -29,6 +32,18 @@ public final class AdsTuner {
         return y;
     }
 
+    public static float pitch() {
+        return pitch;
+    }
+
+    public static float yaw() {
+        return yaw;
+    }
+
+    public static float roll() {
+        return roll;
+    }
+
     public static void enable(GunItem gun) {
         ensureGun(gun);
         enabled = true;
@@ -44,6 +59,9 @@ public final class AdsTuner {
             gunId = id;
             x = gun.adsX();
             y = gun.adsY();
+            pitch = gun.adsPitch();
+            yaw = gun.adsYaw();
+            roll = gun.adsRoll();
         }
     }
 
@@ -55,5 +73,17 @@ public final class AdsTuner {
     public static void move(float dx, float dy) {
         x += dx;
         y += dy;
+    }
+
+    public static void setRotation(float newPitch, float newYaw, float newRoll) {
+        pitch = newPitch;
+        yaw = newYaw;
+        roll = newRoll;
+    }
+
+    public static void moveRotation(float dx, float dy, float dz) {
+        pitch += dx;
+        yaw += dy;
+        roll += dz;
     }
 }

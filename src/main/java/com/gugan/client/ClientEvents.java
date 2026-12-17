@@ -7,6 +7,7 @@ import com.gugan.network.ShootPayload;
 import com.gugan.registry.ModDataComponents;
 import com.gugan.registry.ModItems;
 import com.gugan.registry.ModSounds;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.world.InteractionHand;
@@ -124,12 +125,27 @@ public final class ClientEvents {
         GunItem gun = (GunItem) event.getItemStack().getItem();
         float adsX = gun.adsX();
         float adsY = gun.adsY();
+        float adsPitch = gun.adsPitch();
+        float adsYaw = gun.adsYaw();
+        float adsRoll = gun.adsRoll();
         if (AdsTuner.isEnabled()) {
             AdsTuner.ensureGun(gun);
             adsX = AdsTuner.x();
             adsY = AdsTuner.y();
+            adsPitch = AdsTuner.pitch();
+            adsYaw = AdsTuner.yaw();
+            adsRoll = AdsTuner.roll();
         }
         event.getPoseStack().translate(adsX, adsY, 0.0F);
+        if (adsPitch != 0.0F) {
+            event.getPoseStack().mulPose(Axis.XP.rotationDegrees(adsPitch));
+        }
+        if (adsYaw != 0.0F) {
+            event.getPoseStack().mulPose(Axis.YP.rotationDegrees(adsYaw));
+        }
+        if (adsRoll != 0.0F) {
+            event.getPoseStack().mulPose(Axis.ZP.rotationDegrees(adsRoll));
+        }
     }
 
     @SubscribeEvent
