@@ -65,9 +65,9 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
             }
             ItemStack icon = recipe.result().get();
             graphics.renderItem(icon, x + 11, y + 9);
-            // One clean line per card; the old two-line label overlapped the icon plate.
-            graphics.drawString(font, Component.translatable(recipe.titleKey()),
-                    x + 34, y + 13, 0xFF20242B, false);
+            // Fit long recipe names inside the free space after the icon.
+            drawFitted(graphics, Component.translatable(recipe.titleKey()),
+                    x + 34, y + 13, 0xFF20242B, CARD_W - 38);
         }
     }
 
@@ -102,7 +102,7 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
             graphics.drawString(font, "HIP " + gun.stats().hipSpread(), x, y + 18, 0xFFB8C4D4, false);
             graphics.drawString(font, "AIM " + gun.stats().aimSpread(), x, y + 27, 0xFFB8C4D4, false);
         } else {
-            graphics.drawString(font, preview.getHoverName(), x, y, 0xFFB8C4D4, false);
+            drawWrappedName(graphics, preview.getHoverName(), x, y, 0xFFB8C4D4, imageWidth - 236 - 8);
         }
     }
 
@@ -124,6 +124,36 @@ public class GunBenchScreen extends AbstractContainerScreen<GunBenchMenu> {
         int color = ready ? 0xFFFFD166 : 0xFF6D7685;
         graphics.drawCenteredString(font, Component.translatable("gui.gugan.craft"),
                 leftPos + 269, topPos + 190, color);
+    }
+
+    /** Draws one line, shrinking it only when it is wider than the available space. */
+    private void drawFitted(GuiGraphics graphics, Component text, int x, int y, int color, int maxWidth) {
+        int width = font.width(text);
+        float scale = width > maxWidth && width > 0 ? (float) maxWidth / width : 1.0F;
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0.0F);
+        graphics.pose().scale(scale, scale, 1.0F);
+        graphics.drawString(font, text, 0, 0, color, false);
+        graphics.pose().popPose();
+    }
+
+    /** Splits an item name into two lines when it would overflow the right panel. */
+    private void drawWrappedName(GuiGraphics graphics, Component text, int x, int y, int color, int maxWidth) {
+        String[] words = text.getString().split(" ");
+        String first = "";
+        String second = "";
+        for (String word : words) {
+            String candidate = first.isEmpty() ? word : first + " " + word;
+            if (font.width(candidate) <= maxWidth || first.isEmpty()) {
+                first = candidate;
+            } else {
+                second = second.isEmpty() ? word : second + " " + word;
+            }
+        }
+        drawFitted(graphics, Component.literal(first), x, y, color, maxWidth);
+        if (!second.isEmpty()) {
+            drawFitted(graphics, Component.literal(second), x, y + 9, color, maxWidth);
+        }
     }
 
     @Override
