@@ -17,7 +17,7 @@ public class MachineGunItem extends GunItem {
                 new GunStats(4.0F, 3, 64.0D, 1.2F, 40, 4.0F, 1.1F),
                 ModItems.AMMO_762X54, ModItems.CASING_762X54,
                 ModSounds.MACHINE_GUN_SHOT, ModSounds.MACHINE_GUN_RELOAD,
-                50, -0.5F, 0.2345F);
+                50, -0.67F, 0.255F);
     }
 
     @Override
