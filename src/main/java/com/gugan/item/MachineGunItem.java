@@ -10,14 +10,14 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** PKM: 4.0 damage, 3-tick automatic fire, 40 rounds of 7.62x54mmR. */
+/** PKM: 5.0 damage, 3-tick automatic fire, 40 rounds of 7.62x54mmR. */
 public class MachineGunItem extends GunItem {
     public MachineGunItem(Item.Properties properties) {
         super(properties,
-                new GunStats(4.0F, 3, 64.0D, 1.2F, 40, 4.0F, 1.1F),
+                new GunStats(5.0F, 3, 64.0D, 1.2F, 40, 3.5F, 1.0F),
                 ModItems.AMMO_762X54, ModItems.CASING_762X54,
                 ModSounds.MACHINE_GUN_SHOT, ModSounds.MACHINE_GUN_RELOAD,
-                50, -0.67F, 0.255F);
+                50, -0.405F, 0.105F, 0.0F, 0.0F, 0.0F);
     }
 
     @Override
