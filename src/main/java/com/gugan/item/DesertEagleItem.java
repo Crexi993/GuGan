@@ -17,7 +17,7 @@ public class DesertEagleItem extends GunItem {
                 new GunStats(12.0F, 18, 56.0D, 2.0F, 7, 3.0F, 0.35F),
                 ModItems.AMMO_50AE, ModItems.CASING_50AE,
                 ModSounds.DEAGLE_SHOT, ModSounds.DEAGLE_RELOAD,
-                26, -0.5F, 0.2345F);
+                26, -0.705F, 0.2345F, 1.0F, -0.9833F, 0.0F);
     }
 
     @Override
