@@ -3,8 +3,9 @@
 ## Project
 
 - **Name:** GuGan
-- **Summary (RU):** Прототип оружейного мода для NeoForge 1.21.1: M1911, патроны .45 ACP, магазин на 7, перезарядка R, HUD и летящие пули.
-- **Summary (EN):** A small NeoForge 1.21.1 weapon prototype: M1911, .45 ACP rounds, 7-round magazine, R reload, ammo HUD and flying bullets.
+- **Summary (RU):** GuGan — ранний оружейный мод для NeoForge 1.21.1: M1911, Desert Eagle и ПКМ, три калибра, магазины, перезарядка R, прицеливание, гильзы, звуки и оружейный верстак на 10 рецептов.
+- **Summary (EN):** GuGan is an early NeoForge 1.21.1 weapon mod with M1911, Desert Eagle and PKM, three calibers, magazines, R reload, aiming, casings, custom sounds and a 10-recipe gun workbench.
+- **Summary length:** RU — 178 chars, EN — 177 chars (Modrinth limit: 256).
 - **Project type:** Mod
 - **Loaders:** NeoForge
 - **Game versions:** 1.21.1
@@ -29,13 +30,17 @@
 |---|---|---|
 | 0.0.1-PROTOTYPE | `build/libs/gugan-0.0.1-PROTOTYPE.jar` | Beta |
 | 0.0.2-PROTOTYPE | `build/libs/gugan-0.0.2-PROTOTYPE.jar` | Beta |
+| 0.0.3-ALPHA | `build/libs/gugan-0.0.3-ALPHA.jar` | Alpha |
+| 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha |
 
-Both versions target Minecraft 1.21.1 and NeoForge.
+All versions target Minecraft 1.21.1 and NeoForge.
 
 ## Version descriptions
 
 - 0.0.1: `docs/MODRINTH-0.0.1.md`
 - 0.0.2: `docs/MODRINTH-0.0.2.md`
+- 0.0.3: `docs/MODRINTH-0.0.3.md`
+- 0.0.4: `docs/MODRINTH-0.0.4.md`
 
 ## Main description
 
@@ -43,13 +48,33 @@ Both versions target Minecraft 1.21.1 and NeoForge.
 
 ## Gallery suggestions
 
-1. Пистолет в руке (первое лицо) — `exports/gun-in-hand-preview.png`.
-2. HUD с `7 / 7` и `+65` — сделать скриншот днём.
-3. Крафт M1911 в верстаке.
-4. Патроны .45 ACP и шестерёнка.
-5. Летящая пуля / выстрел.
+1. M1911 в руке / в прицеле.
+2. Desert Eagle на верстаке с карточкой характеристик.
+3. ПКМ (PKM) на верстаке с карточкой `DMG 5.0 / MAG 40 / HIP 3.5 / AIM 1.0`.
+4. Страница рецептов ПКМ: механизм подачи ленты и патроны 7.62×54mmR.
+5. Очередь ПКМ или выстрел Desert Eagle с гильзами и HUD.
 
 ## Changelog for version form
+
+### 0.0.4-ALPHA
+
+- Added Desert Eagle (.50 AE, 12 damage, 7 rounds, 18-tick semi-auto).
+- Added PKM (`machine_gun`, 7.62×54mmR, 40 rounds, 3-tick automatic fire, 5.0 damage).
+- Added .50 AE and 7.62×54mmR ammo and casings, plus the belt-feed mechanism.
+- Workbench expanded to 10 recipes, 4 pages of 3 cards and 5 ingredient slots.
+- Added per-gun ADS positions/rotation, new models and recolored textures,
+  custom shot/reload sounds, muzzle-spawned bullets and first-impact fade-in.
+- Fixed ADS HUD, workbench inventory sync, shield blocking in ADS and GUI text overflow.
+
+### 0.0.3-ALPHA
+
+- Left click fires; right click holds aim (tighter spread and narrower FOV).
+- Smaller muzzle flash and custom M1911 shot/reload sounds.
+- Added `.45 ACP` casing: 1 iron ingot + 1 nugget → 32; 8 casings + gunpowder → 8 rounds.
+- 90% of casings are recovered.
+- Added the two-block gun workbench with a gridless GUI.
+- M1911, casing and ammo recipes moved to the workbench; old grid recipes removed.
+- Version naming switched from PROTOTYPE to ALPHA.
 
 ### 0.0.2-PROTOTYPE
 
