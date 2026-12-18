@@ -33,6 +33,7 @@
 | 0.0.3-ALPHA | `build/libs/gugan-0.0.3-ALPHA.jar` | Alpha |
 | 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha |
 | 0.0.4.1-ALPHA | `build/libs/gugan-0.0.4.1-ALPHA.jar` | Alpha |
+| 0.0.4.2-ALPHA | `build/libs/gugan-0.0.4.2-ALPHA.jar` | Alpha |
 
 All versions target Minecraft 1.21.1 and NeoForge.
 
@@ -43,6 +44,7 @@ All versions target Minecraft 1.21.1 and NeoForge.
 - 0.0.3: `docs/MODRINTH-0.0.3.md`
 - 0.0.4: `docs/MODRINTH-0.0.4.md`
 - 0.0.4.1: `docs/MODRINTH-0.0.4.1.md`
+- 0.0.4.2: `docs/MODRINTH-0.0.4.2.md`
 
 ## Main description
 
@@ -57,6 +59,14 @@ All versions target Minecraft 1.21.1 and NeoForge.
 5. Очередь ПКМ или выстрел Desert Eagle с гильзами и HUD.
 
 ## Changelog for version form
+
+### 0.0.4.2-ALPHA
+
+- PKM ammunition is cheaper: 1 iron ingot + 1 iron nugget → 32 7.62×54mmR
+  casings (was 16); 8 casings + 1 gunpowder → 16 rounds (was 8).
+- A full 40-round PKM magazine now takes 2 casing crafts and 3 ammo crafts
+  (2 iron ingots, 2 nuggets, 3 gunpowder) instead of 3 casing crafts and
+  5 ammo crafts (3 ingots, 3 nuggets, 5 gunpowder).
 
 ### 0.0.4.1-ALPHA
 

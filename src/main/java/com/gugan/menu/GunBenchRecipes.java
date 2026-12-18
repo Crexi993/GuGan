@@ -88,13 +88,13 @@ public final class GunBenchRecipes {
                             new Ingredient(() -> Items.IRON_INGOT, 1),
                             new Ingredient(() -> Items.IRON_NUGGET, 1)
                     ),
-                    () -> new ItemStack(ModItems.CASING_762X54.get(), 16)),
+                    () -> new ItemStack(ModItems.CASING_762X54.get(), 32)),
             new Recipe("ammo_762x54", "gui.gugan.recipe.ammo_762x54",
                     List.of(
                             new Ingredient(ModItems.CASING_762X54, 8),
                             new Ingredient(() -> Items.GUNPOWDER, 1)
                     ),
-                    () -> new ItemStack(ModItems.AMMO_762X54.get(), 8))
+                    () -> new ItemStack(ModItems.AMMO_762X54.get(), 16))
     );
 
     private GunBenchRecipes() {

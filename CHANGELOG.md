@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.4.2-ALPHA
+
+- Made PKM ammunition cheaper because a 40-round magazine needs many rounds:
+  `1 iron ingot + 1 iron nugget -> 32` 7.62×54mmR casings (was 16), and
+  `8 casings + 1 gunpowder -> 16` rounds (was 8).
+- A full 40-round PKM magazine now takes 2 casing crafts and 3 ammo crafts
+  (2 iron ingots, 2 nuggets, 3 gunpowder) instead of 3 casing crafts and
+  5 ammo crafts (3 ingots, 3 nuggets, 5 gunpowder).
+
 ## 0.0.4.1-ALPHA
 
 - Fixed the gun workbench showing stale ingredient counts after crafting:
