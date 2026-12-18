@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.4.3-ALPHA
+
+- Corrected the PKM ammo recipe from 0.0.4.2: **16 casings + 1 gunpowder -> 16 rounds**
+  (the earlier 8 casings -> 16 rounds was a mistake and multiplied casings).
+- 7.62×54mmR casings still craft 32 per `1 iron ingot + 1 nugget`.
+  A full 40-round PKM magazine still costs 2 casing crafts and 3 ammo crafts:
+  2 iron ingots, 2 nuggets and 3 gunpowder.
+
 ## 0.0.4.2-ALPHA
 
 - Made PKM ammunition cheaper because a 40-round magazine needs many rounds:

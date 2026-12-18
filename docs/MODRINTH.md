@@ -1,4 +1,4 @@
-# GuGan 0.0.4.2-ALPHA
+# GuGan 0.0.4.3-ALPHA
 
 **GuGan** — ранний оружейный мод для **Minecraft 1.21.1 / NeoForge 21.1.x**.
 Добавляет три ствола — M1911, Desert Eagle и ПКМ (PKM), три калибра патронов,
@@ -95,14 +95,14 @@ I N I
 | Механизм подачи ленты | 2 железных слитка, 1 шестерёнка, 1 красная пыль | 1 механизм |
 | ПКМ (PKM) | 10 железных слитков, 2 железных блока, 2 механизма подачи ленты, 2 алмаза, 4 красной пыли | 1 PKM |
 | Гильзы 7.62×54mmR | 1 железный слиток, 1 железный самородок | 32 гильзы |
-| Патроны 7.62×54mmR | 8 гильз 7.62×54mmR, 1 порох | 16 патронов |
+| Патроны 7.62×54mmR | 16 гильз 7.62×54mmR, 1 порох | 16 патронов |
 
 Обычных рецептов 3×3 для оружия и патронов нет — только оружейный верстак.
 
 ## Установка
 
 1. Установите **NeoForge 21.1.x** для Minecraft **1.21.1**.
-2. Положите `gugan-0.0.4.2-ALPHA.jar` в папку `mods`.
+2. Положите `gugan-0.0.4.3-ALPHA.jar` в папку `mods`.
 3. Мод нужен и на клиенте, и на сервере (клиент + сервер).
 
 ## Совместимость
@@ -143,9 +143,13 @@ I N I
 
 ## История версий
 
+### 0.0.4.3-ALPHA
+
+- Исправлен рецепт патронов PKM: **16 гильз + 1 порох → 16 патронов**. В 0.0.4.2 по ошибке было 8 гильз на 16 патронов. Гильзы по-прежнему делаются по 32 за 1 слиток + 1 самородок.
+
 ### 0.0.4.2-ALPHA
 
-- Патроны 7.62×54mmR для PKM стали дешевле: 1 слиток + 1 самородок → 32 гильзы (было 16); 8 гильз + 1 порох → 16 патронов (было 8).
+- Патроны 7.62×54mmR для PKM стали дешевле: 1 слиток + 1 самородок → 32 гильзы (было 16); увеличение выхода патронов исправлено в 0.0.4.3.
 
 ### 0.0.4.1-ALPHA
 
@@ -229,14 +233,14 @@ Gun workbench (10 recipes, 4 pages of 3 cards, 5 ingredient slots):
 | Belt feed mechanism | 2 iron ingots, 1 iron gear, 1 redstone | 1 mechanism |
 | PKM | 10 iron ingots, 2 iron blocks, 2 belt feeds, 2 diamonds, 4 redstone | 1 PKM |
 | 7.62×54mmR casings | 1 iron ingot, 1 iron nugget | 32 casings |
-| 7.62×54mmR rounds | 8 casings, 1 gunpowder | 16 rounds |
+| 7.62×54mmR rounds | 16 casings, 1 gunpowder | 16 rounds |
 
 Guns and ammunition are not crafted in the vanilla 3×3 grid.
 
 ### Installation and compatibility
 
 1. Install **NeoForge 21.1.x** for Minecraft **1.21.1**.
-2. Put `gugan-0.0.4.2-ALPHA.jar` into the `mods` folder.
+2. Put `gugan-0.0.4.3-ALPHA.jar` into the `mods` folder.
 3. The mod is required on both the client and the server.
 
 Requires Minecraft 1.21.1, NeoForge 21.1.233 (21.1.x), Java 21.

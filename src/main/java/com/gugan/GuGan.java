@@ -23,7 +23,7 @@ import org.slf4j.Logger;
 @Mod(GuGan.MODID)
 public final class GuGan {
     public static final String MODID = "gugan";
-    public static final String VERSION = "0.0.4.2-ALPHA";
+    public static final String VERSION = "0.0.4.3-ALPHA";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GuGan(IEventBus modEventBus, ModContainer modContainer) {

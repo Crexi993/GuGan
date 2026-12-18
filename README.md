@@ -1,4 +1,4 @@
-# GuGan 0.0.4.2-ALPHA
+# GuGan 0.0.4.3-ALPHA
 
 [GitHub](https://github.com/Crexi993/GuGan)
 
@@ -17,7 +17,7 @@
 
 ## Установка
 
-1. Соберите мод или возьмите готовый `build/libs/gugan-0.0.4.2-ALPHA.jar`.
+1. Соберите мод или возьмите готовый `build/libs/gugan-0.0.4.3-ALPHA.jar`.
 2. Положите jar в папку `mods` клиента и сервера с NeoForge 1.21.1.
 3. Запустите игру: в креативе появится вкладка **GuGan**, а оружие и патроны
    можно изготовить на оружейном верстаке.
@@ -130,7 +130,7 @@ I N I
 | Механизм подачи ленты | 2 железных слитка, 1 шестерёнка, 1 красная пыль | 1 механизм |
 | ПКМ (PKM) | 10 железных слитков, 2 железных блока, 2 механизма подачи ленты, 2 алмаза, 4 красной пыли | 1 PKM |
 | Гильзы 7.62×54mmR | 1 железный слиток, 1 железный самородок | 32 гильзы |
-| Патроны 7.62×54mmR | 8 гильз 7.62×54mmR, 1 порох | 16 патронов |
+| Патроны 7.62×54mmR | 16 гильз 7.62×54mmR, 1 порох | 16 патронов |
 
 Обычных рецептов 3×3 для оружия и патронов нет — только оружейный верстак.
 Старые рецепты из 0.0.1–0.0.3 заменены этой системой.
@@ -158,7 +158,7 @@ I N I
 .\gradlew.bat build
 ```
 
-Готовый jar: `build/libs/gugan-0.0.4.2-ALPHA.jar`.
+Готовый jar: `build/libs/gugan-0.0.4.3-ALPHA.jar`.
 В окружении с заранее скачанными зависимостями также работает:
 
 ```powershell
@@ -224,7 +224,7 @@ com.gugan
 - API экспериментальный и может меняться до 1.0.0.
 - Поддерживается только Minecraft 1.21.1.
 
-Версия: **0.0.4.2-ALPHA**.
+Версия: **0.0.4.3-ALPHA**.
 
 ---
 
@@ -243,7 +243,7 @@ sounds, travelling bullets and an experimental addon API.
 
 ### Installation
 
-1. Build the mod or use `build/libs/gugan-0.0.4.2-ALPHA.jar`.
+1. Build the mod or use `build/libs/gugan-0.0.4.3-ALPHA.jar`.
 2. Put the jar into the `mods` folder on both client and server.
 3. A **GuGan** creative tab will appear; guns and ammunition are crafted at the
    gun workbench.
@@ -316,7 +316,7 @@ Gun workbench recipes (10 recipes, 3 cards per page, 4 pages, 5 ingredient slots
 | Belt feed mechanism | 2 iron ingots, 1 iron gear, 1 redstone | 1 mechanism |
 | PKM | 10 iron ingots, 2 iron blocks, 2 belt feeds, 2 diamonds, 4 redstone | 1 PKM |
 | 7.62×54mmR casings | 1 iron ingot, 1 iron nugget | 32 casings |
-| 7.62×54mmR rounds | 8 casings, 1 gunpowder | 16 rounds |
+| 7.62×54mmR rounds | 16 casings, 1 gunpowder | 16 rounds |
 
 Guns and ammunition are **not** crafted in the vanilla 3×3 grid.
 
@@ -336,7 +336,7 @@ messages and sound subtitles.
 .\gradlew.bat build
 ```
 
-Jar: `build/libs/gugan-0.0.4.2-ALPHA.jar`.
+Jar: `build/libs/gugan-0.0.4.3-ALPHA.jar`.
 
 ### Addons and license
 
@@ -351,4 +351,4 @@ No reload animation, recoil, cumulative spread or overheating yet; no attachment
 or config file yet. The addon API is experimental until 1.0.0. Minecraft 1.21.1
 only.
 
-Version: **0.0.4.2-ALPHA**.
+Version: **0.0.4.3-ALPHA**.

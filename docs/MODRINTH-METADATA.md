@@ -34,6 +34,7 @@
 | 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha |
 | 0.0.4.1-ALPHA | `build/libs/gugan-0.0.4.1-ALPHA.jar` | Alpha |
 | 0.0.4.2-ALPHA | `build/libs/gugan-0.0.4.2-ALPHA.jar` | Alpha |
+| 0.0.4.3-ALPHA | `build/libs/gugan-0.0.4.3-ALPHA.jar` | Alpha |
 
 All versions target Minecraft 1.21.1 and NeoForge.
 
@@ -45,6 +46,7 @@ All versions target Minecraft 1.21.1 and NeoForge.
 - 0.0.4: `docs/MODRINTH-0.0.4.md`
 - 0.0.4.1: `docs/MODRINTH-0.0.4.1.md`
 - 0.0.4.2: `docs/MODRINTH-0.0.4.2.md`
+- 0.0.4.3: `docs/MODRINTH-0.0.4.3.md`
 
 ## Main description
 
@@ -60,13 +62,19 @@ All versions target Minecraft 1.21.1 and NeoForge.
 
 ## Changelog for version form
 
+### 0.0.4.3-ALPHA
+
+- Fixed the PKM ammo recipe: **16 casings + 1 gunpowder → 16 rounds**.
+  The 0.0.4.2 recipe (8 casings → 16 rounds) was a mistake that multiplied
+  casings.
+- 7.62×54mmR casings still craft 32 per `1 iron ingot + 1 nugget`.
+  A full 40-round PKM magazine costs 2 casing crafts and 3 ammo crafts:
+  2 iron ingots, 2 nuggets and 3 gunpowder.
+
 ### 0.0.4.2-ALPHA
 
 - PKM ammunition is cheaper: 1 iron ingot + 1 iron nugget → 32 7.62×54mmR
-  casings (was 16); 8 casings + 1 gunpowder → 16 rounds (was 8).
-- A full 40-round PKM magazine now takes 2 casing crafts and 3 ammo crafts
-  (2 iron ingots, 2 nuggets, 3 gunpowder) instead of 3 casing crafts and
-  5 ammo crafts (3 ingots, 3 nuggets, 5 gunpowder).
+  casings (was 16). Its 8 casings → 16 rounds recipe was corrected in 0.0.4.3.
 
 ### 0.0.4.1-ALPHA
 
