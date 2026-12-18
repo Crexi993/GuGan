@@ -8,6 +8,17 @@
 - Extended the workbench to 10 recipes, 3 cards per page and 5 ingredient slots.
 - Added new HUD/reload metadata, automatic fire and per-gun casing/ammo handling.
 - Fixed the ADS HUD, workbench inventory sync and shield blocking while aiming.
+- Added new recolored models/textures for the M1911 and Desert Eagle, and the
+  new PKM model with six 32×32 textures.
+- Added real shot and reload sounds for the M1911, Desert Eagle and PKM
+  (sources and licenses: `docs/SOUND-CREDITS.md`).
+- Added per-gun ADS offsets and rotation, plus client-only `/ads` tuning
+  commands (`/ads on`, `/ads off`, `/ads move`, `/ads rot`, `/ads undo`,
+  `/ads reset`, `/ads copy`, and more).
+- Bullets now spawn at the muzzle, aim at the target under the crosshair and
+  fade in during their first ticks instead of blocking the view.
+- Tuned PKM: 5.0 damage, 3.5° hip / 1.0° ADS spread, `adsX=-0.405`, `adsY=0.105`.
+- Tuned workbench labels to fit card widths and wrapped long item names.
 
 ## 0.0.3-ALPHA
 
