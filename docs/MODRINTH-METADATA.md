@@ -32,6 +32,7 @@
 | 0.0.2-PROTOTYPE | `build/libs/gugan-0.0.2-PROTOTYPE.jar` | Beta |
 | 0.0.3-ALPHA | `build/libs/gugan-0.0.3-ALPHA.jar` | Alpha |
 | 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha |
+| 0.0.4.1-ALPHA | `build/libs/gugan-0.0.4.1-ALPHA.jar` | Alpha |
 
 All versions target Minecraft 1.21.1 and NeoForge.
 
@@ -41,6 +42,7 @@ All versions target Minecraft 1.21.1 and NeoForge.
 - 0.0.2: `docs/MODRINTH-0.0.2.md`
 - 0.0.3: `docs/MODRINTH-0.0.3.md`
 - 0.0.4: `docs/MODRINTH-0.0.4.md`
+- 0.0.4.1: `docs/MODRINTH-0.0.4.1.md`
 
 ## Main description
 
@@ -55,6 +57,13 @@ All versions target Minecraft 1.21.1 and NeoForge.
 5. Очередь ПКМ или выстрел Desert Eagle с гильзами и HUD.
 
 ## Changelog for version form
+
+### 0.0.4.1-ALPHA
+
+- Fixed the gun workbench showing stale ingredient counts after crafting.
+  The server now sends the complete player-inventory state immediately, so
+  consumed resources disappear from the open workbench GUI without moving an
+  item or reopening the screen.
 
 ### 0.0.4-ALPHA
 

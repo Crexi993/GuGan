@@ -1,4 +1,4 @@
-# GuGan 0.0.4-ALPHA
+# GuGan 0.0.4.1-ALPHA
 
 [GitHub](https://github.com/Crexi993/GuGan)
 
@@ -17,7 +17,7 @@
 
 ## Установка
 
-1. Соберите мод или возьмите готовый `build/libs/gugan-0.0.4-ALPHA.jar`.
+1. Соберите мод или возьмите готовый `build/libs/gugan-0.0.4.1-ALPHA.jar`.
 2. Положите jar в папку `mods` клиента и сервера с NeoForge 1.21.1.
 3. Запустите игру: в креативе появится вкладка **GuGan**, а оружие и патроны
    можно изготовить на оружейном верстаке.
@@ -158,7 +158,7 @@ I N I
 .\gradlew.bat build
 ```
 
-Готовый jar: `build/libs/gugan-0.0.4-ALPHA.jar`.
+Готовый jar: `build/libs/gugan-0.0.4.1-ALPHA.jar`.
 В окружении с заранее скачанными зависимостями также работает:
 
 ```powershell
@@ -224,7 +224,7 @@ com.gugan
 - API экспериментальный и может меняться до 1.0.0.
 - Поддерживается только Minecraft 1.21.1.
 
-Версия: **0.0.4-ALPHA**.
+Версия: **0.0.4.1-ALPHA**.
 
 ---
 
@@ -243,7 +243,7 @@ sounds, travelling bullets and an experimental addon API.
 
 ### Installation
 
-1. Build the mod or use `build/libs/gugan-0.0.4-ALPHA.jar`.
+1. Build the mod or use `build/libs/gugan-0.0.4.1-ALPHA.jar`.
 2. Put the jar into the `mods` folder on both client and server.
 3. A **GuGan** creative tab will appear; guns and ammunition are crafted at the
    gun workbench.
@@ -336,7 +336,7 @@ messages and sound subtitles.
 .\gradlew.bat build
 ```
 
-Jar: `build/libs/gugan-0.0.4-ALPHA.jar`.
+Jar: `build/libs/gugan-0.0.4.1-ALPHA.jar`.
 
 ### Addons and license
 
@@ -351,4 +351,4 @@ No reload animation, recoil, cumulative spread or overheating yet; no attachment
 or config file yet. The addon API is experimental until 1.0.0. Minecraft 1.21.1
 only.
 
-Version: **0.0.4-ALPHA**.
+Version: **0.0.4.1-ALPHA**.

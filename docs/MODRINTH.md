@@ -1,4 +1,4 @@
-# GuGan 0.0.4-ALPHA
+# GuGan 0.0.4.1-ALPHA
 
 **GuGan** — ранний оружейный мод для **Minecraft 1.21.1 / NeoForge 21.1.x**.
 Добавляет три ствола — M1911, Desert Eagle и ПКМ (PKM), три калибра патронов,
@@ -102,7 +102,7 @@ I N I
 ## Установка
 
 1. Установите **NeoForge 21.1.x** для Minecraft **1.21.1**.
-2. Положите `gugan-0.0.4-ALPHA.jar` в папку `mods`.
+2. Положите `gugan-0.0.4.1-ALPHA.jar` в папку `mods`.
 3. Мод нужен и на клиенте, и на сервере (клиент + сервер).
 
 ## Совместимость
@@ -142,6 +142,10 @@ I N I
 - Поддерживается только Minecraft 1.21.1.
 
 ## История версий
+
+### 0.0.4.1-ALPHA
+
+- Исправлено обновление счётчиков ресурсов в оружейном верстаке после крафта: ингредиенты теперь исчезают из открытого GUI сразу, без сдвига предметов и повторного открытия.
 
 ### 0.0.4-ALPHA
 
@@ -228,7 +232,7 @@ Guns and ammunition are not crafted in the vanilla 3×3 grid.
 ### Installation and compatibility
 
 1. Install **NeoForge 21.1.x** for Minecraft **1.21.1**.
-2. Put `gugan-0.0.4-ALPHA.jar` into the `mods` folder.
+2. Put `gugan-0.0.4.1-ALPHA.jar` into the `mods` folder.
 3. The mod is required on both the client and the server.
 
 Requires Minecraft 1.21.1, NeoForge 21.1.233 (21.1.x), Java 21.

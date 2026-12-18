@@ -31,11 +31,12 @@ public final class CraftHandler {
         if (!player.getInventory().add(result)) {
             player.drop(result, false);
         }
-        // The workbench screen reads the player's inventory directly. Force a
-        // full slot sync so ingredient counts and the inventory view refresh
-        // immediately after crafting, without closing the screen.
+        // The workbench screen reads the client player's inventory directly.
+        // Partial slot updates can arrive out of order while a custom container
+        // is open, leaving ingredient counts stale until the player moves an
+        // item. Send the complete inventory state so the GUI refreshes at once.
         player.getInventory().setChanged();
-        player.inventoryMenu.broadcastChanges();
+        player.inventoryMenu.broadcastFullState();
         player.containerMenu.broadcastChanges();
         player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(),
                 SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5F, 1.4F);

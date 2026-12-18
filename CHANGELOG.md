@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.4.1-ALPHA
+
+- Fixed the gun workbench showing stale ingredient counts after crafting:
+  the server now sends the complete player-inventory state immediately, so
+  consumed iron, nuggets, casings and other ingredients disappear from the
+  open workbench GUI without moving items or reopening the screen.
+
 ## 0.0.4-ALPHA
 
 - Added Desert Eagle (.50 AE, 7 rounds, 12 damage, 18-tick semi-auto).
