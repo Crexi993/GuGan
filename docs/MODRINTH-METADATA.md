@@ -1,11 +1,14 @@
 # Modrinth upload metadata — GuGan
 
+> **Текущая опубликованная версия: 0.0.3-ALPHA.** Описание проекта и Summary ниже — для неё.
+> Полное описание линейки 0.0.4 (актуальный черновик 0.0.4.3) сохранено в `docs/MODRINTH-0.0.4-PENDING.md`; ставить его на страницу можно только после публикации версии 0.0.4.x.
+
 ## Project
 
 - **Name:** GuGan
-- **Summary (RU):** GuGan — ранний оружейный мод для NeoForge 1.21.1: M1911, Desert Eagle и ПКМ, три калибра, магазины, перезарядка R, прицеливание, гильзы, звуки и оружейный верстак на 10 рецептов.
-- **Summary (EN):** GuGan is an early NeoForge 1.21.1 weapon mod with M1911, Desert Eagle and PKM, three calibers, magazines, R reload, aiming, casings, custom sounds and a 10-recipe gun workbench.
-- **Summary length:** RU — 178 chars, EN — 177 chars (Modrinth limit: 256).
+- **Summary (RU):** GuGan — ранний оружейный мод для NeoForge 1.21.1: M1911 под .45 ACP, магазин на 7 патронов, перезарядка R, прицеливание, гильзы, кастомные звуки, HUD боезапаса и оружейный верстак.
+- **Summary (EN):** GuGan is an early NeoForge 1.21.1 weapon mod with an M1911, .45 ACP ammo and casings, a 7-round magazine, R reload, aiming, ammo HUD, custom sounds and a two-block gun workbench.
+- **Summary length:** RU — 180 chars, EN — 178 chars (Modrinth limit: 256).
 - **Project type:** Mod
 - **Loaders:** NeoForge
 - **Game versions:** 1.21.1
@@ -30,11 +33,11 @@
 |---|---|---|
 | 0.0.1-PROTOTYPE | `build/libs/gugan-0.0.1-PROTOTYPE.jar` | Beta |
 | 0.0.2-PROTOTYPE | `build/libs/gugan-0.0.2-PROTOTYPE.jar` | Beta |
-| 0.0.3-ALPHA | `build/libs/gugan-0.0.3-ALPHA.jar` | Alpha |
-| 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha |
-| 0.0.4.1-ALPHA | `build/libs/gugan-0.0.4.1-ALPHA.jar` | Alpha |
-| 0.0.4.2-ALPHA | `build/libs/gugan-0.0.4.2-ALPHA.jar` | Alpha |
-| 0.0.4.3-ALPHA | `build/libs/gugan-0.0.4.3-ALPHA.jar` | Alpha |
+| 0.0.3-ALPHA | `build/libs/gugan-0.0.3-ALPHA.jar` | Alpha — uploaded/current |
+| 0.0.4-ALPHA | `build/libs/gugan-0.0.4-ALPHA.jar` | Alpha — pending upload |
+| 0.0.4.1-ALPHA | `build/libs/gugan-0.0.4.1-ALPHA.jar` | Alpha — pending upload |
+| 0.0.4.2-ALPHA | `build/libs/gugan-0.0.4.2-ALPHA.jar` | Alpha — do not upload (bad ammo recipe) |
+| 0.0.4.3-ALPHA | `build/libs/gugan-0.0.4.3-ALPHA.jar` | Alpha — pending upload |
 
 All versions target Minecraft 1.21.1 and NeoForge.
 
@@ -48,6 +51,11 @@ All versions target Minecraft 1.21.1 and NeoForge.
 - 0.0.4.2: `docs/MODRINTH-0.0.4.2.md`
 - 0.0.4.3: `docs/MODRINTH-0.0.4.3.md`
 
+## Pending 0.0.4.x project description
+
+`docs/MODRINTH-0.0.4-PENDING.md` — показывать только после публикации 0.0.4.x.  
+Текущее описание проекта: `docs/MODRINTH.md` (0.0.3-ALPHA).
+
 ## Main description
 
 `docs/MODRINTH.md`.
@@ -55,10 +63,10 @@ All versions target Minecraft 1.21.1 and NeoForge.
 ## Gallery suggestions
 
 1. M1911 в руке / в прицеле.
-2. Desert Eagle на верстаке с карточкой характеристик.
-3. ПКМ (PKM) на верстаке с карточкой `DMG 5.0 / MAG 40 / HIP 3.5 / AIM 1.0`.
-4. Страница рецептов ПКМ: механизм подачи ленты и патроны 7.62×54mmR.
-5. Очередь ПКМ или выстрел Desert Eagle с гильзами и HUD.
+2. Оружейный верстак с карточками M1911, гильз .45 ACP и патронов .45 ACP.
+3. Выстрел M1911 с гильзой и HUD `7 / 7`.
+4. Рецепт гильз .45 ACP и патронов .45 ACP.
+5. M1911 без прочности / HUD с запасом `+N`.
 
 ## Changelog for version form
 
