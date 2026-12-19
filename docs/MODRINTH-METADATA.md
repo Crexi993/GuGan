@@ -1,14 +1,14 @@
 # Modrinth upload metadata — GuGan
 
-> **Текущая опубликованная версия: 0.0.3-ALPHA.** Описание проекта и Summary ниже — для неё.
-> Полное описание линейки 0.0.4 (актуальный черновик 0.0.4.3) сохранено в `docs/MODRINTH-0.0.4-PENDING.md`; ставить его на страницу можно только после публикации версии 0.0.4.x.
+> **Описание проекта — общее и не привязано к версии.** Оно описывает мод в целом и не требует обновления при каждом релизе.
+> Точные характеристики, рецепты и списки изменений хранятся в файлах конкретных версий.
 
 ## Project
 
 - **Name:** GuGan
-- **Summary (RU):** GuGan — ранний оружейный мод для NeoForge 1.21.1: M1911 под .45 ACP, магазин на 7 патронов, перезарядка R, прицеливание, гильзы, кастомные звуки, HUD боезапаса и оружейный верстак.
-- **Summary (EN):** GuGan is an early NeoForge 1.21.1 weapon mod with an M1911, .45 ACP ammo and casings, a 7-round magazine, R reload, aiming, ammo HUD, custom sounds and a two-block gun workbench.
-- **Summary length:** RU — 180 chars, EN — 178 chars (Modrinth limit: 256).
+- **Summary (RU):** GuGan — оружейный мод для Minecraft 1.21.1 / NeoForge: оружие, калибры, магазины, перезарядка, прицеливание, пули, гильзы и оружейный верстак.
+- **Summary (EN):** GuGan is a firearms mod for Minecraft 1.21.1 / NeoForge with crafted guns, calibers, magazines, reloading, aiming, bullets, casings, a gun workbench and an addon API.
+- **Summary length:** RU — 142 chars, EN — 166 chars (Modrinth limit: 256).
 - **Project type:** Mod
 - **Loaders:** NeoForge
 - **Game versions:** 1.21.1
@@ -51,10 +51,11 @@ All versions target Minecraft 1.21.1 and NeoForge.
 - 0.0.4.2: `docs/MODRINTH-0.0.4.2.md`
 - 0.0.4.3: `docs/MODRINTH-0.0.4.3.md`
 
-## Pending 0.0.4.x project description
+## Version-specific description drafts
 
-`docs/MODRINTH-0.0.4-PENDING.md` — показывать только после публикации 0.0.4.x.  
-Текущее описание проекта: `docs/MODRINTH.md` (0.0.3-ALPHA).
+`docs/MODRINTH.md` — общее описание проекта (это и есть текст для поля Description на Modrinth).
+
+Подробные описания конкретных версий хранятся отдельно в `docs/MODRINTH-<версия>.md`. Старый подробный черновик 0.0.4.x оставлен в `docs/MODRINTH-0.0.4-PENDING.md` только как заготовка для страницы версии, а не для общего описания.
 
 ## Main description
 
